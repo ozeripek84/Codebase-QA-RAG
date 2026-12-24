@@ -33,23 +33,28 @@
   "by_kind": {
     "describe": {
       "asked": 22,
-      "right": 4
+      "right": 4,
+      "right_place_in_top_5": 11
     },
     "name": {
       "asked": 8,
-      "right": 8
+      "right": 8,
+      "right_place_in_top_5": 8
     },
     "callers": {
       "asked": 6,
-      "right": 6
+      "right": 6,
+      "right_place_in_top_5": 6
     },
     "change": {
       "asked": 6,
-      "right": 6
+      "right": 6,
+      "right_place_in_top_5": 0
     },
     "absent": {
       "asked": 10,
-      "right": 7
+      "right": 7,
+      "right_place_in_top_5": 0
     }
   },
   "citations": {
@@ -60,5 +65,6 @@
   "places_checked_against_commit": {
     "shown": 174,
     "real": 174
-  }
+  },
+  "median_lines_per_place": 16.5
 }
