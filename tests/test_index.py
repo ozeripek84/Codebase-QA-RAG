@@ -89,6 +89,12 @@ def test_a_model_can_only_cite_places_that_were_found(index):
     assert [h.symbol for h in reply.cited] == ["greet"]
 
 
+def test_no_answer_without_a_place(index):
+    reply = Answerer(index).ask("What does greet() do?", lambda system, user: "It greets.")
+    assert not reply.model_cited and reply.cited == reply.hits[:1]
+    assert "app/a.py:1-2" in reply.text
+
+
 def test_names_are_recognised():
     assert names_in("Who calls get_config or HttpError.reason in Scrapy, or run()?") == [
         "get_config",

@@ -36,6 +36,7 @@ def score(answerer: Answerer, model=None) -> dict:
     kinds: dict[str, dict] = {}
     file_hits = place_hits = asked = cited = cited_right = real = shown = false_not_found = 0
     wrong, replies, lengths = [], [], []
+    worded = {"answers": 0, "with_own_place": 0, "own_place_right": 0}  # answers written by a model
     for q in QUESTIONS:
         reply = answerer.ask(q["question"], model)
         ok = right_answer(q, reply)
@@ -56,6 +57,10 @@ def score(answerer: Answerer, model=None) -> dict:
             cited += len(reply.cited)
             cited_right += sum(is_right(h, q["answers"]) for h in reply.cited)
             false_not_found += reply.kind == "not found"
+            if model and reply.kind == "code":
+                worded["answers"] += 1
+                worded["with_own_place"] += reply.model_cited
+                worded["own_place_right"] += reply.model_cited and ok
         replies.append({"id": q["id"], "right": ok, "text": reply.text, "cited": [h.place for h in reply.cited]})
     result = {
         "code_questions": asked,
@@ -68,7 +73,7 @@ def score(answerer: Answerer, model=None) -> dict:
         "places_checked_against_commit": {"shown": shown, "real": real},
         "median_lines_per_place": statistics.median(lengths),
     }
-    return result | ({"replies": replies} if model else {})
+    return result | ({"worded_by_model": worded, "replies": replies} if model else {})
 
 
 def tune(index: Index) -> dict:
@@ -81,8 +86,10 @@ def tune(index: Index) -> dict:
     for weight in (0.0, 0.25, 0.5, 1.0):
         index.word_weight = weight
         right = [[is_right(h, t["answers"]) for h in index.search(t["question"], [])] for t in known]
-        tried[str(weight)] = {"first": sum(r[0] for r in right), "in_top_5": sum(map(any, right))}
-    index.word_weight = float(max(tried, key=lambda w: (tried[w]["first"] + tried[w]["in_top_5"], float(w))))
+        name = f"weight_{round(weight * 100)}"
+        tried[name] = {"first": sum(r[0] for r in right), "in_top_5": sum(map(any, right))}
+    chosen = max(tried, key=lambda w: (tried[w]["first"] + tried[w]["in_top_5"], int(w.split("_")[1])))
+    index.word_weight = int(chosen.split("_")[1]) / 100
 
     best = [(index.by_meaning(t["question"], 1)[0][1], t["in_code"]) for t in TUNING]
 

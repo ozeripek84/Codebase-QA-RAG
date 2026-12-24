@@ -39,19 +39,19 @@
     "fixed": {
       "word_weight": 0.25,
       "word_weights_tried": {
-        "0.0": {
+        "weight_0": {
           "first": 11,
           "in_top_5": 19
         },
-        "0.25": {
+        "weight_25": {
           "first": 14,
           "in_top_5": 18
         },
-        "0.5": {
+        "weight_50": {
           "first": 11,
           "in_top_5": 18
         },
-        "1.0": {
+        "weight_100": {
           "first": 8,
           "in_top_5": 18
         }
@@ -64,19 +64,19 @@
     "function": {
       "word_weight": 0.25,
       "word_weights_tried": {
-        "0.0": {
+        "weight_0": {
           "first": 7,
           "in_top_5": 16
         },
-        "0.25": {
+        "weight_25": {
           "first": 8,
           "in_top_5": 16
         },
-        "0.5": {
+        "weight_50": {
           "first": 6,
           "in_top_5": 16
         },
-        "1.0": {
+        "weight_100": {
           "first": 5,
           "in_top_5": 16
         }

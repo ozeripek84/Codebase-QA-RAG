@@ -24,6 +24,7 @@ class Reply:
     hits: tuple[Hit, ...] = ()  # the best places, best first
     cited: tuple[Hit, ...] = ()  # the places the answer points to
     commits: tuple[dict, ...] = ()
+    model_cited: bool = False  # the model itself named a place that was found
 
 
 def names_in(question: str) -> list[str]:
@@ -56,7 +57,9 @@ class Answerer:
         text = model(SYSTEM, f"{self._context(hits)}\n\nQuestion: {question}")
         numbers = [int(n) for n in re.findall(r"\[(\d+)\]", text)]
         cited = tuple(hits[n - 1] for n in dict.fromkeys(numbers) if 1 <= n <= len(hits))
-        return Reply("code", text, tuple(hits), cited)
+        if not cited:  # no answer without a place: fall back on the best one found
+            text += f"\nBest place found: {self._describe(hits[0])}"
+        return Reply("code", text, tuple(hits), cited or (hits[0],), model_cited=bool(cited))
 
     def _describe(self, hit: Hit) -> str:
         name = f"{hit.symbol} in " if hit.symbol else ""
