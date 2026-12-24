@@ -1,5 +1,6 @@
 """One SQLite file with the pieces of code, a word index, an index by meaning, and the commit history."""
 
+import os
 import re
 import sqlite3
 import time
@@ -52,7 +53,8 @@ class Hit:
 def local_embedder(cache: Path = Path(".cache/models")) -> Embed:
     from fastembed import TextEmbedding
 
-    model = TextEmbedding(MODEL, cache_dir=str(cache))
+    threads = int(os.environ.get("EMBED_THREADS", 0)) or None  # None: all cores
+    model = TextEmbedding(MODEL, cache_dir=str(cache), threads=threads)
     return lambda texts: np.array(list(model.embed(texts, batch_size=16)), dtype=np.float32)
 
 

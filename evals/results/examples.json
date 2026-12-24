@@ -1,0 +1,18 @@
+{
+  "where": {
+    "question": "How is a class loaded when only its dotted path is known as text?",
+    "answer": "load_object in scrapy/utils/misc.py:64-96 (last changed in 58d85282c)"
+  },
+  "callers": {
+    "question": "Who calls _redirect_url?",
+    "answer": "_redirect_url is called in:\n- RedirectMiddleware.process_response in scrapy/downloadermiddlewares/redirect.py:225-263 (last changed in f0f6fd523)\n- Response.follow_redirect in scrapy/http/response/__init__.py:310-333 (last changed in b1849344d)"
+  },
+  "change": {
+    "question": "When was Response.follow_redirect() added?",
+    "answer": "540dd1386 (2026-10-16): Add Response.follow_redirect() (#8331)\nscrapy/downloadermiddlewares/redirect.py\nscrapy/http/response/__init__.py\nscrapy/utils/url.py"
+  },
+  "missing": {
+    "question": "What does RedisDupeFilter store?",
+    "answer": "Not found: RedisDupeFilter does not occur in this code base."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fixed": {
+    "pieces": 1785,
+    "characters": 1710138,
+    "cpu_ms_per_piece": 400,
+    "cpu_seconds_for_all": 713
+  },
+  "function": {
+    "pieces": 2599,
+    "characters": 1365392,
+    "cpu_ms_per_piece": 245,
+    "cpu_seconds_for_all": 637
+  }
+}
