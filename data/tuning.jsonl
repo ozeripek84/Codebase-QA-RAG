@@ -1,0 +1,20 @@
+{"question": "How are cookies kept between requests?", "in_code": true}
+{"question": "Where is robots.txt checked before a page is fetched?", "in_code": true}
+{"question": "How does it wait between two requests to the same site?", "in_code": true}
+{"question": "How are files uploaded to Amazon S3?", "in_code": true}
+{"question": "How is a dropped item logged?", "in_code": true}
+{"question": "How is a sitemap read?", "in_code": true}
+{"question": "Where are DNS answers remembered?", "in_code": true}
+{"question": "How are statistics counted up?", "in_code": true}
+{"question": "How is the list of spiders of a project found?", "in_code": true}
+{"question": "How is a CSV file read row by row?", "in_code": true}
+{"question": "How does it play an audio file?", "in_code": false}
+{"question": "Where is the screen for clicking a spider together without programming?", "in_code": false}
+{"question": "How are e-mails read from an inbox?", "in_code": false}
+{"question": "Where is a neural network trained on the pages?", "in_code": false}
+{"question": "How are pages translated into another language?", "in_code": false}
+{"question": "How are results drawn as a chart?", "in_code": false}
+{"question": "Where are database migrations run?", "in_code": false}
+{"question": "How is text recognised in photos?", "in_code": false}
+{"question": "Where are push notifications sent to phones?", "in_code": false}
+{"question": "How are payments by credit card handled?", "in_code": false}
