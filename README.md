@@ -126,10 +126,35 @@ uv run python evals/run.py                               # the whole table
 The first question downloads Scrapy and a 67 MB model and then builds the index, which takes about
 637 seconds of processor time; later questions take a moment.
 `uv run python evals/run.py --words-only` needs no model and takes about a minute; CI runs it and compares the numbers.
-To let a model word the answers, set `MODEL` as described in `.env.example`: any OpenAI-compatible server, or Claude
-(`ant auth login   # or set ANTHROPIC_API_KEY, ant CLI:
-https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`), after `uv sync --group models`. The Claude
-path has not been run, because this project was built without a paid key.
+
+## Bring your own model
+
+No key is in this repository. The first table needs no language model: the answer is the place in the code. A model can word the answer. Copy `.env.example` to `.env` and fill in one of these:
+
+```bash
+# a local model with Ollama, free: this one was measured
+LLM_PROVIDER=ollama
+LLM_MODEL=qwen2.5-coder:0.5b
+
+# OpenAI, or any service or server that speaks its format
+LLM_PROVIDER=openai
+LLM_MODEL=<model name>
+OPENAI_BASE_URL=https://<host>/v1
+OPENAI_API_KEY=<your key>
+
+# Anthropic
+LLM_PROVIDER=anthropic
+LLM_MODEL=<model name>
+ANTHROPIC_API_KEY=<your key>
+```
+
+```bash
+uv run --env-file .env --group models codebase-qa "How is a class loaded when only its dotted path is known?"
+uv run --env-file .env --group models python evals/run_model.py   # the table for your model
+```
+
+The table "With a small language model" was measured with `qwen2.5-coder:0.5b`. The other two ways are tested against a
+stand-in server; no hosted model was measured.
 
 ## Design decisions, and what did not work
 

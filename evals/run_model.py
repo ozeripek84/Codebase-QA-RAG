@@ -1,12 +1,11 @@
 """The same questions, with a real model wording the answer and choosing which of the found places to cite.
 
-    MODEL=openai:<name> OPENAI_BASE_URL=... OPENAI_API_KEY=... uv run --group models python evals/run_model.py
+    uv run --env-file .env --group models python evals/run_model.py
 
 Run evals/run.py first: this uses the indexes it leaves behind.
 """
 
 import json
-import os
 import statistics
 import time
 
@@ -19,7 +18,7 @@ from codebase_qa.index import Index, local_embedder
 
 
 def main() -> None:
-    setting = os.environ["MODEL"]
+    setting = models.chosen()
     model, seconds = models.load(setting), []
 
     def timed(system: str, user: str) -> str:
@@ -38,7 +37,7 @@ def main() -> None:
         "function": Answerer(function, neighbours=False, least_similarity=low["function"]),
         "neighbours": Answerer(function, least_similarity=low["function"]),
     }
-    results = {"model": setting.removeprefix("openai:"), "questions": len(QUESTIONS), "arms": {}}
+    results = {"model": setting.partition(":")[2] or setting, "questions": len(QUESTIONS), "arms": {}}
     for name, answerer in answerers.items():
         results["arms"][name] = score(answerer, timed)
         results["calls"], results["median_seconds"] = len(seconds), round(statistics.median(seconds), 1)
