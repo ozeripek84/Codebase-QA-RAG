@@ -1,0 +1,64 @@
+{
+  "code_questions": 36,
+  "right_file_in_top_5": 26,
+  "right_place_in_top_5": 25,
+  "wrongly_not_found": 0,
+  "answers": {
+    "asked": 52,
+    "right": 31,
+    "wrong_ids": [
+      "K01",
+      "K02",
+      "K04",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "K09",
+      "K11",
+      "K12",
+      "K13",
+      "K14",
+      "K15",
+      "K16",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K48",
+      "K51",
+      "K52"
+    ]
+  },
+  "by_kind": {
+    "describe": {
+      "asked": 22,
+      "right": 4
+    },
+    "name": {
+      "asked": 8,
+      "right": 8
+    },
+    "callers": {
+      "asked": 6,
+      "right": 6
+    },
+    "change": {
+      "asked": 6,
+      "right": 6
+    },
+    "absent": {
+      "asked": 10,
+      "right": 7
+    }
+  },
+  "citations": {
+    "given": 39,
+    "right": 21,
+    "rate": 0.538
+  },
+  "places_checked_against_commit": {
+    "shown": 174,
+    "real": 174
+  }
+}
