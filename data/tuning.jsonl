@@ -1,13 +1,23 @@
-{"question": "How are cookies kept between requests?", "in_code": true}
-{"question": "Where is robots.txt checked before a page is fetched?", "in_code": true}
-{"question": "How does it wait between two requests to the same site?", "in_code": true}
-{"question": "How are files uploaded to Amazon S3?", "in_code": true}
-{"question": "How is a dropped item logged?", "in_code": true}
-{"question": "How is a sitemap read?", "in_code": true}
-{"question": "Where are DNS answers remembered?", "in_code": true}
-{"question": "How are statistics counted up?", "in_code": true}
-{"question": "How is the list of spiders of a project found?", "in_code": true}
-{"question": "How is a CSV file read row by row?", "in_code": true}
+{"question": "How are cookies kept between requests?", "in_code": true, "answers": ["scrapy/downloadermiddlewares/cookies.py::CookiesMiddleware", "scrapy/downloadermiddlewares/cookies.py::CookiesMiddleware.process_request", "scrapy/downloadermiddlewares/cookies.py::CookiesMiddleware.process_response", "scrapy/http/cookies.py::CookieJar"]}
+{"question": "Where is robots.txt checked before a page is fetched?", "in_code": true, "answers": ["scrapy/downloadermiddlewares/robotstxt.py::RobotsTxtMiddleware", "scrapy/downloadermiddlewares/robotstxt.py::RobotsTxtMiddleware.process_request", "scrapy/downloadermiddlewares/robotstxt.py::RobotsTxtMiddleware.process_request_2", "scrapy/downloadermiddlewares/robotstxt.py::RobotsTxtMiddleware.robot_parser"]}
+{"question": "How does it wait between two requests to the same site?", "in_code": true, "answers": ["scrapy/core/downloader/__init__.py::Downloader._process_queue", "scrapy/core/downloader/__init__.py::Downloader._delay_request"]}
+{"question": "How are files uploaded to Amazon S3?", "in_code": true, "answers": ["scrapy/pipelines/files.py::S3FilesStore.persist_file", "scrapy/pipelines/files.py::S3FilesStore", "scrapy/extensions/feedexport.py::S3FeedStorage._store_async", "scrapy/extensions/feedexport.py::S3FeedStorage._store_in_thread", "scrapy/extensions/feedexport.py::S3FeedStorage"]}
+{"question": "How is a dropped item logged?", "in_code": true, "answers": ["scrapy/logformatter.py::LogFormatter.dropped"]}
+{"question": "How is a sitemap read?", "in_code": true, "answers": ["scrapy/utils/_sitemap.py::Sitemap", "scrapy/spiders/sitemap.py::SitemapSpider._parse_sitemap"]}
+{"question": "Where are DNS answers remembered?", "in_code": true, "answers": ["scrapy/resolver.py::CachingThreadedResolver._cache_result", "scrapy/resolver.py::CachingThreadedResolver.getHostByName", "scrapy/resolver.py::CachingThreadedResolver", "scrapy/resolver.py::CachingHostnameResolver", "scrapy/resolver.py::CachingHostnameResolver.resolveHostName", "scrapy/resolver.py::_CachingResolutionReceiver.resolutionComplete"]}
+{"question": "How are statistics counted up?", "in_code": true, "answers": ["scrapy/statscollectors.py::StatsCollector.inc_value"]}
+{"question": "How is the list of spiders of a project found?", "in_code": true, "answers": ["scrapy/spiderloader.py::SpiderLoader.list", "scrapy/spiderloader.py::SpiderLoader._load_all_spiders", "scrapy/spiderloader.py::SpiderLoader"]}
+{"question": "How is a CSV file read row by row?", "in_code": true, "answers": ["scrapy/utils/iterators.py::csviter", "scrapy/spiders/feed.py::CSVFeedSpider.parse_rows"]}
+{"question": "How is a meta refresh tag in a page followed?", "in_code": true, "answers": ["scrapy/downloadermiddlewares/redirect.py::MetaRefreshMiddleware", "scrapy/downloadermiddlewares/redirect.py::MetaRefreshMiddleware.process_response"]}
+{"question": "How are items written to an XML file?", "in_code": true, "answers": ["scrapy/exporters.py::XmlItemExporter", "scrapy/exporters.py::XmlItemExporter.export_item", "scrapy/exporters.py::XmlItemExporter._export_xml_field"]}
+{"question": "How is an e-mail sent?", "in_code": true, "answers": ["scrapy/mail.py::MailSender", "scrapy/mail.py::MailSender.send", "scrapy/mail.py::MailSender._sendmail"]}
+{"question": "How is the unique identity of a request computed?", "in_code": true, "answers": ["scrapy/utils/request.py::fingerprint", "scrapy/utils/request.py::RequestFingerprinter"]}
+{"question": "Where are the links taken out of a page?", "in_code": true, "answers": ["scrapy/linkextractors/lxmlhtml.py::LxmlParserLinkExtractor._extract_links", "scrapy/linkextractors/lxmlhtml.py::LxmlLinkExtractor.extract_links", "scrapy/linkextractors/lxmlhtml.py::LxmlLinkExtractor", "scrapy/linkextractors/lxmlhtml.py::LxmlParserLinkExtractor.extract_links"]}
+{"question": "How does the interactive console load a page?", "in_code": true, "answers": ["scrapy/shell.py::Shell.fetch", "scrapy/shell.py::Shell._schedule", "scrapy/shell.py::Shell"]}
+{"question": "How is the crawl speed reported every minute?", "in_code": true, "answers": ["scrapy/extensions/logstats.py::LogStats", "scrapy/extensions/logstats.py::LogStats.log", "scrapy/extensions/logstats.py::LogStats.calculate_stats"]}
+{"question": "How are pages with an error status kept away from the spider?", "in_code": true, "answers": ["scrapy/spidermiddlewares/httperror.py::HttpErrorMiddleware", "scrapy/spidermiddlewares/httperror.py::HttpErrorMiddleware.process_spider_input"]}
+{"question": "How are addresses that are too long dropped?", "in_code": true, "answers": ["scrapy/spidermiddlewares/urllength.py::UrlLengthMiddleware"]}
+{"question": "Where is it checked that an item may be exported to a feed?", "in_code": true, "answers": ["scrapy/extensions/feedexport.py::ItemFilter", "scrapy/extensions/feedexport.py::ItemFilter.accepts"]}
 {"question": "How does it play an audio file?", "in_code": false}
 {"question": "Where is the screen for clicking a spider together without programming?", "in_code": false}
 {"question": "How are e-mails read from an inbox?", "in_code": false}

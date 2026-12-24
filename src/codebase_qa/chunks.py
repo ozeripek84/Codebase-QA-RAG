@@ -16,6 +16,7 @@ class Chunk:
     end: int
     text: str
     calls: set[str] = field(default_factory=set)  # names of everything called inside
+    context: str = ""  # first line of the class description, so that a method is not judged alone
 
 
 def _first_line(node: ast.AST) -> int:
@@ -39,11 +40,12 @@ def _is_overload(node: ast.AST) -> bool:
 def by_function(path: str, source: str) -> list[Chunk]:
     lines = source.splitlines()
 
-    def chunk(symbol: str, start: int, end: int, nodes: list[ast.AST]) -> Chunk:
-        return Chunk(path, symbol, start, end, "\n".join(lines[start - 1 : end]), _calls(nodes))
-
-    def walk(body: list[ast.stmt], prefix: str) -> Iterator[Chunk]:
+    def walk(body: list[ast.stmt], prefix: str, context: str = "") -> Iterator[Chunk]:
         """Functions become one piece each, a class becomes its head plus its methods, the rest is grouped."""
+
+        def chunk(symbol: str, start: int, end: int, nodes: list[ast.AST]) -> Chunk:
+            return Chunk(path, symbol, start, end, "\n".join(lines[start - 1 : end]), _calls(nodes), context)
+
         loose: list[ast.stmt] = []
         for node in [*body, None]:
             if node is not None and not isinstance(node, Function | ast.ClassDef):
@@ -59,7 +61,8 @@ def by_function(path: str, source: str) -> list[Chunk]:
                 head_end = max(node.lineno, _first_line(inner[0]) - 1) if inner else node.end_lineno
                 yield chunk(prefix + node.name, _first_line(node), head_end, [])
                 rest = node.body[node.body.index(inner[0]) :] if inner else []
-                yield from walk(rest, f"{prefix}{node.name}.")
+                about = (ast.get_docstring(node) or "").split("\n\n")[0].replace("\n", " ")
+                yield from walk(rest, f"{prefix}{node.name}.", about)
 
     return list(walk(ast.parse(source).body, ""))
 

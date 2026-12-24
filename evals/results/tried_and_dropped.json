@@ -1,0 +1,5 @@
+{
+  "what": "class description added in front of every method before embedding, judged on the 20 known tuning questions",
+  "class_description": {"first": 5, "in_top_5": 17},
+  "without": {"first": 8, "in_top_5": 16}
+}

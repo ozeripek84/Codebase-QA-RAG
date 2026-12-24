@@ -39,9 +39,11 @@ def score(answerer: Answerer, model=None) -> dict:
     for q in QUESTIONS:
         reply = answerer.ask(q["question"], model)
         ok = right_answer(q, reply)
-        entry = kinds.setdefault(q["kind"], {"asked": 0, "right": 0})
+        entry = kinds.setdefault(q["kind"], {"asked": 0, "right": 0, "right_place_in_top_5": 0})
         entry["asked"] += 1
         entry["right"] += ok
+        labels = [a for a in q["answers"] if "::" in a]
+        entry["right_place_in_top_5"] += any(is_right(h, labels) for h in reply.hits[:5])
         wrong += [] if ok else [q["id"]]
         shown += len(reply.hits)
         real += sum(map(really_there, reply.hits))
@@ -67,16 +69,33 @@ def score(answerer: Answerer, model=None) -> dict:
     return result | ({"replies": replies} if model else {})
 
 
-def choose_threshold(index: Index) -> dict:
-    """The similarity below which the answer is "not found". Chosen on questions that are not in the test."""
+def tune(index: Index) -> dict:
+    """Chooses two settings on the tuning questions, which are not in the test.
+
+    word_weight: how much the word search counts next to the search by meaning.
+    least_similarity: below this the answer is "not found".
+    """
+    known, tried = [t for t in TUNING if t["in_code"]], {}
+    for weight in (0.0, 0.25, 0.5, 1.0):
+        index.word_weight = weight
+        right = [[is_right(h, t["answers"]) for h in index.search(t["question"], [])] for t in known]
+        tried[str(weight)] = {"first": sum(r[0] for r in right), "in_top_5": sum(map(any, right))}
+    index.word_weight = float(max(tried, key=lambda w: (tried[w]["first"] + tried[w]["in_top_5"], float(w))))
+
     best = [(index.by_meaning(t["question"], 1)[0][1], t["in_code"]) for t in TUNING]
-    options = sorted(s for s, _ in best)
 
     def mistakes(limit: float) -> int:
         return sum((s >= limit) != in_code for s, in_code in best)
 
-    limit = min(options, key=lambda o: (mistakes(o), o))
-    return {"least_similarity": round(limit, 4), "questions": len(TUNING), "mistakes_on_them": mistakes(limit)}
+    limit = min((s for s, _ in best), key=lambda s: (mistakes(s), s))
+    return {
+        "word_weight": index.word_weight,
+        "word_weights_tried": tried,
+        "known_questions": len(known),
+        "least_similarity": round(limit - 0.00005, 4),
+        "questions": len(TUNING),
+        "mistakes_on_them": mistakes(limit),
+    }
 
 
 def shuffled(index: Index) -> Index:
@@ -138,7 +157,7 @@ def main() -> None:
     built["fixed"] = fixed.update(repo(), COMMIT, cut="size")
     built["function"] = function.update(repo(), COMMIT)
     print(json.dumps(built), flush=True)
-    limits = {"fixed": choose_threshold(fixed), "function": choose_threshold(function)}
+    limits = {"fixed": tune(fixed), "function": tune(function)}
     low = {k: v["least_similarity"] for k, v in limits.items()}
     answerers = {
         "fixed": Answerer(fixed, neighbours=False, least_similarity=low["fixed"]),
@@ -155,7 +174,7 @@ def main() -> None:
     same = pieces(step) == pieces(function)
     again = step.update(repo(), COMMIT)
     write("search.json", {
-        "commit": COMMIT, "built": built, "threshold": limits, "arms": arms, "latency_ms": latency(answerers),
+        "commit": COMMIT, "built": built, "tuning": limits, "arms": arms, "latency_ms": latency(answerers),
         "update": {"from": repo().commit(OLD)[:9], "to": COMMIT[:9], "full": full, "update": update,
                    "same_as_full_index": same, "second_run_files_read": again["files_read"]},
     })  # fmt: skip

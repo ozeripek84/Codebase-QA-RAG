@@ -68,9 +68,9 @@ def query_words(question: str) -> str:
 
 
 class Index:
-    def __init__(self, path: Path, embed: Embed | None):
+    def __init__(self, path: Path, embed: Embed | None, word_weight: float = 1.0):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.db, self.embed = sqlite3.connect(path), embed
+        self.db, self.embed, self.word_weight = sqlite3.connect(path), embed, word_weight
         self.db.executescript(SCHEMA)
         self._matrix: tuple[np.ndarray, np.ndarray] | None = None
 
@@ -97,7 +97,7 @@ class Index:
                 row = (path, wanted[path], "\n".join(chunks.imports(source)))
                 self.db.execute("INSERT INTO files VALUES (?, ?, ?)", row)
             parsed = time.perf_counter()
-            texts = [f"{c.path} {c.symbol}\n{c.text}"[:EMBED_CHARS] for c, _ in new]
+            texts = [f"{c.path} {c.symbol} {c.context}\n{c.text}"[:EMBED_CHARS] for c, _ in new]
             vectors = self.embed(texts) if self.embed and texts else [None] * len(texts)
             for (c, last), vector in zip(new, vectors, strict=True):
                 blob = None if vector is None else (vector / np.linalg.norm(vector)).astype(np.float32).tobytes()
@@ -190,9 +190,10 @@ class Index:
     def search(self, question: str, names: list[str], k: int = 5) -> list[Hit]:
         """Exact names first, then both searches merged by rank (reciprocal rank fusion)."""
         points: dict[int, float] = {}
-        for ranking in (self.by_words(question), [i for i, _ in self.by_meaning(question)]):
+        meaning = [i for i, _ in self.by_meaning(question)]
+        for ranking, weight in ((self.by_words(question), self.word_weight if meaning else 1), (meaning, 1)):
             for rank, i in enumerate(ranking):
-                points[i] = points.get(i, 0) + 1 / (60 + rank)
+                points[i] = points.get(i, 0) + weight / (60 + rank)
         merged = sorted(points, key=lambda i: (-points[i], i))
         exact = [i for name in names for i in self.named(name)[:3]]
         return self._hits(list(dict.fromkeys(exact + merged))[:k])

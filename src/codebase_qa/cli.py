@@ -19,14 +19,14 @@ def main() -> None:
 
     config = tomllib.loads(Path("data/repo.toml").read_text(encoding="utf-8"))
     repo = Repo.download(config["url"], Path(".cache/repo"), config["folder"])
-    index = Index(Path(".cache/index/cli.db"), local_embedder())
+    chosen = json.loads(Path("evals/results/search.json").read_text(encoding="utf-8"))["tuning"]["function"]
+    index = Index(Path(".cache/index/cli.db"), local_embedder(), chosen["word_weight"])
     done = index.db.execute("SELECT value FROM facts WHERE name = 'commit'").fetchone()
     wanted = repo.commit(args.commit or (done[0] if done else config["commit"]))
     if not done or done[0] != wanted:
         report = index.update(repo, wanted)
         print(f"index: read {report['files_read']} of {report['files']} files\n")
 
-    chosen = json.loads(Path("evals/results/search.json").read_text(encoding="utf-8"))["threshold"]["function"]
     reply = Answerer(index, least_similarity=chosen["least_similarity"]).ask(args.question, models.load())
     print(reply.text)
     if reply.kind == "code":

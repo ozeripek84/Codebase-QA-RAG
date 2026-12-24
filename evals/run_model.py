@@ -29,8 +29,9 @@ def main() -> None:
         return text
 
     embed = local_embedder(ROOT / ".cache/models")
-    limits = json.loads((RESULTS / "search.json").read_text(encoding="utf-8"))["threshold"]
-    fixed, function = Index(STORE / "fixed.db", embed), Index(STORE / "function.db", embed)
+    limits = json.loads((RESULTS / "search.json").read_text(encoding="utf-8"))["tuning"]
+    fixed = Index(STORE / "fixed.db", embed, limits["fixed"]["word_weight"])
+    function = Index(STORE / "function.db", embed, limits["function"]["word_weight"])
     low = {k: v["least_similarity"] for k, v in limits.items()}
     answerers = {
         "fixed": Answerer(fixed, neighbours=False, least_similarity=low["fixed"]),
