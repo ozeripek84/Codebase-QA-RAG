@@ -1,0 +1,52 @@
+{"id": "K01", "kind": "describe", "question": "How does Scrapy slow down or speed up depending on how quickly a site answers?", "answers": ["scrapy/extensions/throttle.py::AutoThrottle._adjust_delay", "scrapy/extensions/throttle.py::AutoThrottle._response_downloaded", "scrapy/extensions/throttle.py::AutoThrottle"]}
+{"id": "K02", "kind": "describe", "question": "Where are pages that were already requested filtered out?", "answers": ["scrapy/dupefilters.py::RFPDupeFilter.request_seen", "scrapy/dupefilters.py::RFPDupeFilter", "scrapy/dupefilters.py::DiskDupeFilter.request_seen", "scrapy/dupefilters.py::DiskDupeFilter"]}
+{"id": "K03", "kind": "describe", "question": "How is a relative Location header turned into a full address?", "answers": ["scrapy/utils/url.py::_redirect_url"]}
+{"id": "K04", "kind": "describe", "question": "What protects against a tiny compressed response that unpacks into a huge one?", "answers": ["scrapy/utils/_compression.py::_check_max_size", "scrapy/downloadermiddlewares/httpcompression.py::HttpCompressionMiddleware.process_response", "scrapy/downloadermiddlewares/httpcompression.py::HttpCompressionMiddleware._handle_encoding", "scrapy/utils/_compression.py::gunzip", "scrapy/utils/_compression.py::_inflate"]}
+{"id": "K05", "kind": "describe", "question": "When does the crawler give up on a page that keeps failing?", "answers": ["scrapy/downloadermiddlewares/retry.py::get_retry_request", "scrapy/downloadermiddlewares/retry.py::RetryMiddleware._retry"]}
+{"id": "K06", "kind": "describe", "question": "Where is the crawl stopped after a certain number of pages?", "answers": ["scrapy/extensions/closespider.py::CloseSpider.page_count", "scrapy/extensions/closespider.py::CloseSpider"]}
+{"id": "K07", "kind": "describe", "question": "How does a login form on a page become a request with the hidden fields filled in?", "answers": ["scrapy/http/request/form.py::FormRequest.from_response", "scrapy/http/request/form.py::_get_inputs"]}
+{"id": "K08", "kind": "describe", "question": "How can I look at the downloaded page in my own browser?", "answers": ["scrapy/utils/response.py::open_in_browser"]}
+{"id": "K09", "kind": "describe", "question": "How does it recognise links that search engines are told not to follow?", "answers": ["scrapy/utils/misc.py::rel_has_nofollow"]}
+{"id": "K10", "kind": "describe", "question": "How is the kind of response guessed from the first bytes of the content?", "answers": ["scrapy/responsetypes.py::ResponseTypes.from_body"]}
+{"id": "K11", "kind": "describe", "question": "What limits how many levels of links are followed from the start page?", "answers": ["scrapy/spidermiddlewares/depth.py::DepthMiddleware", "scrapy/spidermiddlewares/depth.py::DepthMiddleware.get_processed_request"]}
+{"id": "K12", "kind": "describe", "question": "How does the process notice that it uses too much memory and shut the crawl down?", "answers": ["scrapy/extensions/memusage.py::MemoryUsage._check_limit", "scrapy/extensions/memusage.py::MemoryUsage"]}
+{"id": "K13", "kind": "describe", "question": "How are waiting requests kept on disk so that a crawl can continue later?", "answers": ["scrapy/core/scheduler.py::Scheduler._dq", "scrapy/core/scheduler.py::Scheduler._dqpush", "scrapy/core/scheduler.py::Scheduler", "scrapy/core/scheduler.py::Scheduler.close"]}
+{"id": "K14", "kind": "describe", "question": "Where are small preview versions of downloaded pictures made?", "answers": ["scrapy/pipelines/images.py::ImagesPipeline.get_images", "scrapy/pipelines/images.py::ImagesPipeline.convert_image", "scrapy/pipelines/images.py::ImagesPipeline.thumb_path"]}
+{"id": "K15", "kind": "describe", "question": "Where is the header line of a spreadsheet export written?", "answers": ["scrapy/exporters.py::CsvItemExporter._write_headers_and_set_fields_to_export"]}
+{"id": "K16", "kind": "describe", "question": "How is the project's configuration file found when I am in a subfolder?", "answers": ["scrapy/utils/conf.py::closest_scrapy_cfg"]}
+{"id": "K17", "kind": "describe", "question": "How is it decided that a saved page is still recent enough to be used again?", "answers": ["scrapy/extensions/httpcache.py::RFC2616Policy.is_cached_response_fresh", "scrapy/extensions/httpcache.py::RFC2616Policy._compute_freshness_lifetime"]}
+{"id": "K18", "kind": "describe", "question": "How does the queue choose the site with the fewest running downloads?", "answers": ["scrapy/pqueues.py::DownloaderAwarePriorityQueue._next_slot", "scrapy/pqueues.py::DownloaderAwarePriorityQueue"]}
+{"id": "K19", "kind": "describe", "question": "How is a class loaded when only its dotted path is known as text?", "answers": ["scrapy/utils/misc.py::load_object"]}
+{"id": "K20", "kind": "describe", "question": "How does it keep a spider from wandering off to other domains?", "answers": ["scrapy/downloadermiddlewares/offsite.py::OffsiteMiddleware.should_follow", "scrapy/downloadermiddlewares/offsite.py::OffsiteMiddleware", "scrapy/downloadermiddlewares/offsite.py::OffsiteMiddleware.process_request", "scrapy/downloadermiddlewares/offsite.py::OffsiteMiddleware.get_host_regex"]}
+{"id": "K21", "kind": "describe", "question": "Where does it check that the name of a new project is allowed?", "answers": ["scrapy/commands/startproject.py::Command._is_valid_name"]}
+{"id": "K22", "kind": "describe", "question": "Where is the password for the remote console checked?", "answers": ["scrapy/extensions/telnet.py::TelnetConsole.protocol", "scrapy/extensions/telnet.py::TelnetConsole"]}
+{"id": "K23", "kind": "name", "question": "What does add_http_if_no_scheme do?", "answers": ["scrapy/utils/url.py::add_http_if_no_scheme"]}
+{"id": "K24", "kind": "name", "question": "What does arg_to_iter return for None?", "answers": ["scrapy/utils/misc.py::arg_to_iter"]}
+{"id": "K25", "kind": "name", "question": "What does StickyMetaParamsMiddleware copy?", "answers": ["scrapy/spidermiddlewares/stickymeta.py::StickyMetaParamsMiddleware"]}
+{"id": "K26", "kind": "name", "question": "What does request_to_curl produce?", "answers": ["scrapy/utils/request.py::request_to_curl"]}
+{"id": "K27", "kind": "name", "question": "Where is parse_cachecontrol defined?", "answers": ["scrapy/extensions/httpcache.py::parse_cachecontrol"]}
+{"id": "K28", "kind": "name", "question": "What does is_generator_with_return_value check?", "answers": ["scrapy/utils/misc.py::is_generator_with_return_value"]}
+{"id": "K29", "kind": "name", "question": "What does StrictOriginPolicy send as referrer?", "answers": ["scrapy/spidermiddlewares/referer.py::StrictOriginPolicy", "scrapy/spidermiddlewares/referer.py::StrictOriginPolicy.referrer"]}
+{"id": "K30", "kind": "name", "question": "What does ScrapyPriorityQueue.peek return?", "answers": ["scrapy/pqueues.py::ScrapyPriorityQueue.peek"]}
+{"id": "K31", "kind": "callers", "question": "Who calls curl_to_request_kwargs?", "answers": ["scrapy/http/request/__init__.py::Request.from_curl", "scrapy/commands/genrequest.py::Command.run"]}
+{"id": "K32", "kind": "callers", "question": "Where is response_status_message used?", "answers": ["scrapy/downloadermiddlewares/retry.py::RetryMiddleware.process_response"]}
+{"id": "K33", "kind": "callers", "question": "Which code uses rel_has_nofollow?", "answers": ["scrapy/linkextractors/lxmlhtml.py::LxmlParserLinkExtractor._extract_links"]}
+{"id": "K34", "kind": "callers", "question": "Who calls _redirect_url?", "answers": ["scrapy/downloadermiddlewares/redirect.py::RedirectMiddleware.process_response", "scrapy/http/response/__init__.py::Response.follow_redirect"]}
+{"id": "K35", "kind": "callers", "question": "Where is format_live_refs called?", "answers": ["scrapy/utils/trackref.py::print_live_refs", "scrapy/extensions/debug.py::StackTraceDump.dump_stacktrace"]}
+{"id": "K36", "kind": "callers", "question": "Which function calls request_httprepr?", "answers": ["scrapy/downloadermiddlewares/stats.py::DownloaderStats.process_request"]}
+{"id": "K37", "kind": "change", "question": "When did the __Host- and __Secure- cookie name prefixes start to be enforced?", "answers": ["scrapy/downloadermiddlewares/cookies.py"], "commit": "e397746c0"}
+{"id": "K38", "kind": "change", "question": "Which change made Settings.getlist() accept JSON lists?", "answers": ["scrapy/settings/__init__.py"], "commit": "00ca2a9c0"}
+{"id": "K39", "kind": "change", "question": "When was the order of the Cookie header changed to path length?", "answers": ["scrapy/http/cookies.py"], "commit": "708bc4c3a"}
+{"id": "K40", "kind": "change", "question": "Which commit made the checksum algorithm of the media pipeline configurable?", "answers": ["scrapy/pipelines/files.py", "scrapy/pipelines/images.py"], "commit": "bd0f99c79"}
+{"id": "K41", "kind": "change", "question": "When was Response.follow_redirect() added?", "answers": ["scrapy/http/response/__init__.py", "scrapy/downloadermiddlewares/redirect.py", "scrapy/utils/url.py"], "commit": "540dd1386"}
+{"id": "K42", "kind": "change", "question": "Which commit made image_format in convert_image() optional?", "answers": ["scrapy/pipelines/images.py"], "commit": "20df33411"}
+{"id": "K43", "kind": "absent", "question": "What does parse_graphql_response do?", "answers": []}
+{"id": "K44", "kind": "absent", "question": "Where is the class KafkaItemExporter defined?", "answers": []}
+{"id": "K45", "kind": "absent", "question": "Who calls solve_captcha?", "answers": []}
+{"id": "K46", "kind": "absent", "question": "What does Scheduler.enqueue_batch return?", "answers": []}
+{"id": "K47", "kind": "absent", "question": "What does RedisDupeFilter store?", "answers": []}
+{"id": "K48", "kind": "absent", "question": "How does Scrapy send crawl statistics to a Slack channel?", "answers": []}
+{"id": "K49", "kind": "absent", "question": "Where are items saved to a MongoDB collection?", "answers": []}
+{"id": "K50", "kind": "absent", "question": "How is the OAuth 2 login flow implemented?", "answers": []}
+{"id": "K51", "kind": "absent", "question": "Where is the text of PDF files extracted?", "answers": []}
+{"id": "K52", "kind": "absent", "question": "How does it switch to another proxy when one gets blocked?", "answers": []}

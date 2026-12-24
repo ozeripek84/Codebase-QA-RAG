@@ -1,0 +1,7 @@
+# The repository the questions are about. It is downloaded, never copied into this project.
+name = "scrapy"
+url = "https://github.com/scrapy/scrapy.git"
+licence = "BSD-3-Clause"
+tag = "2.20.0"
+commit = "4a421e451845ac0b3047402e43dc285a37ca7664"
+folder = "scrapy"
