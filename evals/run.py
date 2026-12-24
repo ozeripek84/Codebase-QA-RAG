@@ -35,7 +35,7 @@ def right_answer(question: dict, reply: Reply) -> bool:
 def score(answerer: Answerer, model=None) -> dict:
     kinds: dict[str, dict] = {}
     file_hits = place_hits = asked = cited = cited_right = real = shown = false_not_found = 0
-    wrong, replies = [], []
+    wrong, replies, lengths = [], [], []
     for q in QUESTIONS:
         reply = answerer.ask(q["question"], model)
         ok = right_answer(q, reply)
@@ -46,6 +46,7 @@ def score(answerer: Answerer, model=None) -> dict:
         entry["right_place_in_top_5"] += any(is_right(h, labels) for h in reply.hits[:5])
         wrong += [] if ok else [q["id"]]
         shown += len(reply.hits)
+        lengths += [h.end - h.start + 1 for h in reply.hits]
         real += sum(map(really_there, reply.hits))
         if q["kind"] in ("describe", "name", "callers"):
             asked += 1
@@ -65,6 +66,7 @@ def score(answerer: Answerer, model=None) -> dict:
         "by_kind": kinds,
         "citations": {"given": cited, "right": cited_right, "rate": round(cited_right / max(cited, 1), 3)},
         "places_checked_against_commit": {"shown": shown, "real": real},
+        "median_lines_per_place": statistics.median(lengths),
     }
     return result | ({"replies": replies} if model else {})
 

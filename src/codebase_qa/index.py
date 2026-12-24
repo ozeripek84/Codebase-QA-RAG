@@ -97,7 +97,7 @@ class Index:
                 row = (path, wanted[path], "\n".join(chunks.imports(source)))
                 self.db.execute("INSERT INTO files VALUES (?, ?, ?)", row)
             parsed = time.perf_counter()
-            texts = [f"{c.path} {c.symbol} {c.context}\n{c.text}"[:EMBED_CHARS] for c, _ in new]
+            texts = [f"{c.path} {c.symbol}\n{c.text}"[:EMBED_CHARS] for c, _ in new]
             vectors = self.embed(texts) if self.embed and texts else [None] * len(texts)
             for (c, last), vector in zip(new, vectors, strict=True):
                 blob = None if vector is None else (vector / np.linalg.norm(vector)).astype(np.float32).tobytes()
