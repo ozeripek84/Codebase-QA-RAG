@@ -1,0 +1,1421 @@
+{
+  "model": "qwen2.5-coder:0.5b",
+  "questions": 52,
+  "arms": {
+    "fixed": {
+      "code_questions": 36,
+      "right_file_in_top_5": 25,
+      "right_place_in_top_5": 23,
+      "wrongly_not_found": 1,
+      "answers": {
+        "asked": 52,
+        "right": 22,
+        "wrong_ids": [
+          "K01",
+          "K02",
+          "K03",
+          "K05",
+          "K06",
+          "K07",
+          "K08",
+          "K09",
+          "K11",
+          "K13",
+          "K14",
+          "K15",
+          "K16",
+          "K18",
+          "K20",
+          "K21",
+          "K22",
+          "K26",
+          "K27",
+          "K29",
+          "K30",
+          "K31",
+          "K32",
+          "K33",
+          "K34",
+          "K35",
+          "K36",
+          "K48",
+          "K51",
+          "K52"
+        ]
+      },
+      "by_kind": {
+        "describe": {
+          "asked": 22,
+          "right": 5,
+          "right_place_in_top_5": 13
+        },
+        "name": {
+          "asked": 8,
+          "right": 4,
+          "right_place_in_top_5": 7
+        },
+        "callers": {
+          "asked": 6,
+          "right": 0,
+          "right_place_in_top_5": 3
+        },
+        "change": {
+          "asked": 6,
+          "right": 6,
+          "right_place_in_top_5": 0
+        },
+        "absent": {
+          "asked": 10,
+          "right": 7,
+          "right_place_in_top_5": 0
+        }
+      },
+      "citations": {
+        "given": 35,
+        "right": 10,
+        "rate": 0.286
+      },
+      "places_checked_against_commit": {
+        "shown": 190,
+        "real": 190
+      },
+      "median_lines_per_place": 26.0,
+      "worded_by_model": {
+        "answers": 35,
+        "with_own_place": 12,
+        "own_place_right": 1
+      },
+      "replies": [
+        {
+          "id": "K01",
+          "right": false,
+          "text": "Scrapy slows down the crawl by not sending requests that are still being scraped, which is not garbage yet.\nBest place found: scrapy/core/downloader/__init__.py:363-388 (last changed in a0e3b3447)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:363-388"
+          ]
+        },
+        {
+          "id": "K02",
+          "right": false,
+          "text": "[1] scrapy/dupefilters.py:61-85",
+          "cited": [
+            "scrapy/http/request/__init__.py:306-325"
+          ]
+        },
+        {
+          "id": "K03",
+          "right": false,
+          "text": "The `Location` header in a response is converted to a full URL by appending the base URL of an HTML document to the `url`. This is done using the `safe_url_string()` function, which ensures that any leading slashes are removed from the scheme-relative URL. The resulting URL is then used as the base for the request's URL.\nBest place found: scrapy/http/response/__init__.py:301-324 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/http/response/__init__.py:301-324"
+          ]
+        },
+        {
+          "id": "K04",
+          "right": true,
+          "text": "The code in `scrapy/downloadermiddlewares/httpcompression.py` contains a warning message when a tiny compressed response is decompressed into a huge one, which can lead to an error if the compression algorithm does not support it. The warning message indicates that the number of bytes decompressed so far exceeds the specified maximum size (`DOWNLOAD_MAXSIZE`) during decompression.\nBest place found: scrapy/downloadermiddlewares/httpcompression.py:127-146 (last changed in 06c866b55)",
+          "cited": [
+            "scrapy/downloadermiddlewares/httpcompression.py:127-146"
+          ]
+        },
+        {
+          "id": "K05",
+          "right": false,
+          "text": "The crawler gives up on a page that keeps failing when the spider's `close_on` setting is set to \"timeout_no_item\". This means that if a page fails to respond within the specified timeout, the crawler will raise an exception and stop scraping.\nBest place found: scrapy/exceptions.py:54-83 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/exceptions.py:54-83"
+          ]
+        },
+        {
+          "id": "K06",
+          "right": false,
+          "text": "The code stops the crawl after 100 pages.\nBest place found: scrapy/crawler.py:1208-1223 (last changed in fee20b785)",
+          "cited": [
+            "scrapy/crawler.py:1208-1223"
+          ]
+        },
+        {
+          "id": "K07",
+          "right": false,
+          "text": "A login form on a page becomes a request with the hidden fields filled in by simulating an HTML form submission. The `formdata` argument is used to pass the form data, which is then encoded and added to the request body or URL query string depending on the method specified.\nBest place found: scrapy/http/request/form.py:72-106 (last changed in 298c9e610)",
+          "cited": [
+            "scrapy/http/request/form.py:72-106"
+          ]
+        },
+        {
+          "id": "K08",
+          "right": false,
+          "text": "To view the downloaded page in your own browser, you can use the `open_in_browser` function from the `scrapy.utils.response` module. This function opens a new browser tab or window with the response content.\nBest place found: scrapy/commands/view.py:1-28 (last changed in 6ecc9e0a3)",
+          "cited": [
+            "scrapy/commands/view.py:1-28"
+          ]
+        },
+        {
+          "id": "K09",
+          "right": false,
+          "text": "The `CRAWLSPIDER_FOLLOW_LINKS` setting is deprecated. You can set `follow=False` in your rules to achieve the same effect.\nBest place found: scrapy/spiders/crawl.py:351-360 (last changed in beb6c51c1)",
+          "cited": [
+            "scrapy/spiders/crawl.py:351-360"
+          ]
+        },
+        {
+          "id": "K10",
+          "right": true,
+          "text": "The kind of response guessed from the first bytes of the content is determined by the `mimetypes.guess_type` method.\nBest place found: scrapy/responsetypes.py:86-105 (last changed in 539166307)",
+          "cited": [
+            "scrapy/responsetypes.py:86-105"
+          ]
+        },
+        {
+          "id": "K11",
+          "right": false,
+          "text": "[1] scrapy/core/downloader/handlers/_base_http.py:51-73 \n        )\n    return limit\n\n\nclass BaseHttpDownloadHandler(BaseDownloadHandler, ABC):\n    \"\"\"Base class for built-in HTTP download handlers.\"\"\"\n\n    def __init__(self, crawler: Crawler):\n        super().__init__(crawler)\n        self._default_maxsize: int = crawler.settings.getint(\"DOWNLOAD_MAXSIZE\")\n        self._default_warnsize: int = crawler.settings.getint(\"DOWNLOAD_WARNSIZE\")\n        self._fail_on_dataloss: bool = crawler.settings.get",
+          "cited": [
+            "scrapy/core/downloader/handlers/_base_http.py:51-73"
+          ]
+        },
+        {
+          "id": "K12",
+          "right": true,
+          "text": "The process notices that it uses too much memory and shuts down Scrapy by sending a notification email with some additional useful information.\nBest place found: scrapy/extensions/memusage.py:124-146 (last changed in 508bd7fae)",
+          "cited": [
+            "scrapy/extensions/memusage.py:124-146"
+          ]
+        },
+        {
+          "id": "K13",
+          "right": false,
+          "text": "Waiting requests are kept on disk so that a crawl can continue later by using the `SCHEDULER_DISK_QUEUE` setting. This is done by storing each request in separate internal queues, one per priority value. The memory priority queue uses :setting:`SCHEDULER_MEMORY_QUEUE`, while the disk priority queue uses :setting:`SCHEDULER_DISK_QUEUE`. The internal queues determine :ref:`request order <request-order>` when requests have the same priority.\nBest place found: scrapy/core/downloader/__init__.py:459-479 (last changed in 893afbfe9)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:459-479"
+          ]
+        },
+        {
+          "id": "K14",
+          "right": false,
+          "text": "Not found: nothing in this code base is close enough to the question.",
+          "cited": []
+        },
+        {
+          "id": "K15",
+          "right": false,
+          "text": "[1] scrapy/exporters.py:379-403",
+          "cited": [
+            "scrapy/exporters.py:319-343"
+          ]
+        },
+        {
+          "id": "K16",
+          "right": false,
+          "text": "The project's configuration file is found when you are in a subfolder by calling `data_path(path, createdir=True)`.\nBest place found: scrapy/utils/project.py:1-34 (last changed in b1f1cba07)",
+          "cited": [
+            "scrapy/utils/project.py:1-34"
+          ]
+        },
+        {
+          "id": "K17",
+          "right": true,
+          "text": "Based on the code, the decision that a saved page is still recent enough to be used again is made by checking if the current age of the cached response is less than or equal to the freshness lifetime plus an optional maximum stale value. If this condition is met, the cached response is considered valid and can be returned for further processing.\nBest place found: scrapy/extensions/httpcache.py:222-243 (last changed in 58d85282c)",
+          "cited": [
+            "scrapy/extensions/httpcache.py:222-243"
+          ]
+        },
+        {
+          "id": "K18",
+          "right": false,
+          "text": "The queue chooses the site with the fewest running downloads by first determining which slots are currently active and then selecting the one with the least number of queued requests. This is done using the `free_transfer_slots()` method, which returns the number of free slots available for transferring requests to a specific slot.\nBest place found: scrapy/core/downloader/__init__.py:565-586 (last changed in a0e3b3447)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:565-586"
+          ]
+        },
+        {
+          "id": "K19",
+          "right": true,
+          "text": "[1] scrapy/utils/misc.py:56-86 \n\n@overload\ndef load_object(path: str) -> Any: ...\n@overload\ndef load_object(path: _CallableT) -> _CallableT: ...\n@overload\ndef load_object(path: str | Callable[..., Any]) -> Any: ...\ndef load_object(path: str | Callable[..., Any]) -> Any:\n    \"\"\"Load an object given its absolute object path, and return it.\n\n    The object can be the import path of a class, function, variable or an\n    instance, e.g.",
+          "cited": [
+            "scrapy/utils/misc.py:56-86"
+          ]
+        },
+        {
+          "id": "K20",
+          "right": false,
+          "text": "The spider keeps a spider from wandering off to other domains by checking if the request's domain is in the allowed_domains list. If not, it skips the request and logs an error message. This ensures that only requests to domains specified in the allowed_domains list are processed.\nBest place found: scrapy/spiders/__init__.py:79-105 (last changed in c04862bf5)",
+          "cited": [
+            "scrapy/spiders/__init__.py:79-105"
+          ]
+        },
+        {
+          "id": "K21",
+          "right": false,
+          "text": "[2] scrapy/commands/startproject.py:103-129",
+          "cited": [
+            "scrapy/commands/startproject.py:103-129"
+          ]
+        },
+        {
+          "id": "K22",
+          "right": false,
+          "text": "The password for the remote console is checked in the `RemoteControl` class. The code inside this class checks if the request is authenticated with a correct Bearer token and sets it as an attribute of the `_auth_token` variable.\nBest place found: scrapy/extensions/remote_control.py:1-46 (last changed in 9def81fd0)",
+          "cited": [
+            "scrapy/extensions/remote_control.py:1-46"
+          ]
+        },
+        {
+          "id": "K23",
+          "right": true,
+          "text": "add_http_if_no_scheme adds http as the default scheme if it is missing from the url.\nBest place found: scrapy/utils/url.py:77-105 (last changed in 229c1b8c9)",
+          "cited": [
+            "scrapy/utils/url.py:77-105"
+          ]
+        },
+        {
+          "id": "K24",
+          "right": true,
+          "text": "arg_to_iter returns () for None.\nBest place found: scrapy/utils/misc.py:31-63 (last changed in 9afd13187)",
+          "cited": [
+            "scrapy/utils/misc.py:31-63"
+          ]
+        },
+        {
+          "id": "K25",
+          "right": true,
+          "text": "StickyMetaParamsMiddleware copies a configurable list of Request.meta keys from a response into the follow-up requests of its callback. The keys are read from the STICKY_META_KEYS setting, and they are not overwritten if already present in a follow-up request.\nBest place found: scrapy/spidermiddlewares/stickymeta.py:1-28 (last changed in 9def81fd0)",
+          "cited": [
+            "scrapy/spidermiddlewares/stickymeta.py:1-28"
+          ]
+        },
+        {
+          "id": "K26",
+          "right": false,
+          "text": "request_to_curl produces a string with a `cURL <https://curl.se/>`_ command equivalent to this request.\nBest place found: scrapy/utils/curl.py:121-152 (last changed in a09515249)",
+          "cited": [
+            "scrapy/utils/curl.py:121-152"
+          ]
+        },
+        {
+          "id": "K27",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/extensions/httpcache.py:92-110"
+          ]
+        },
+        {
+          "id": "K28",
+          "right": true,
+          "text": "is_generator_with_return_value checks if a callable is a generator function and includes a 'return' statement with a value different than None. It uses the inspect module to parse the source code of the callable and determine if it is a generator function. If it is, it logs a warning if the return statement has a value of None.\nBest place found: scrapy/utils/misc.py:243-272 (last changed in 55c17a898)",
+          "cited": [
+            "scrapy/utils/misc.py:243-272"
+          ]
+        },
+        {
+          "id": "K29",
+          "right": false,
+          "text": "StrictOriginPolicy sends the ASCII serialization of the origin of the request client when making requests.\nBest place found: scrapy/spidermiddlewares/referer.py:224-247 (last changed in c9095ef92)",
+          "cited": [
+            "scrapy/spidermiddlewares/referer.py:224-247"
+          ]
+        },
+        {
+          "id": "K30",
+          "right": false,
+          "text": "ScrapyPriorityQueue.peek returns the next object to be returned by :meth:`pop`, but without removing it from the queue.\nBest place found: scrapy/squeues.py:101-128 (last changed in c9095ef92)",
+          "cited": [
+            "scrapy/squeues.py:101-128"
+          ]
+        },
+        {
+          "id": "K31",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/curl.py:121-152"
+          ]
+        },
+        {
+          "id": "K32",
+          "right": false,
+          "text": "[2] scrapy/utils/response.py:86-110",
+          "cited": [
+            "scrapy/utils/response.py:86-110"
+          ]
+        },
+        {
+          "id": "K33",
+          "right": false,
+          "text": "[4]",
+          "cited": [
+            "scrapy/utils/misc.py:127-156"
+          ]
+        },
+        {
+          "id": "K34",
+          "right": false,
+          "text": "[1] scrapy/downloadermiddlewares/redirect.py:181-208",
+          "cited": [
+            "scrapy/downloadermiddlewares/redirect.py:181-208"
+          ]
+        },
+        {
+          "id": "K35",
+          "right": false,
+          "text": "[2]",
+          "cited": [
+            "scrapy/utils/trackref.py:56-84"
+          ]
+        },
+        {
+          "id": "K36",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/request.py:154-178"
+          ]
+        },
+        {
+          "id": "K37",
+          "right": true,
+          "text": "e397746c0 (2026-11-02): Enforce the __Host- and __Secure- cookie name prefixes (#8431)\nscrapy/downloadermiddlewares/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K38",
+          "right": true,
+          "text": "00ca2a9c0 (2026-10-28): Make Settings.getlist() parse JSON lists (#8416)\nscrapy/settings/__init__.py",
+          "cited": []
+        },
+        {
+          "id": "K39",
+          "right": true,
+          "text": "708bc4c3a (2026-10-21): Order the Cookie header by path length, then creation time (#8321)\nscrapy/http/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K40",
+          "right": true,
+          "text": "bd0f99c79 (2026-10-15): Make the media pipeline checksum algorithm configurable (#7951)\nscrapy/pipelines/files.py\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K41",
+          "right": true,
+          "text": "540dd1386 (2026-10-16): Add Response.follow_redirect() (#8331)\nscrapy/downloadermiddlewares/redirect.py\nscrapy/http/response/__init__.py\nscrapy/utils/url.py",
+          "cited": []
+        },
+        {
+          "id": "K42",
+          "right": true,
+          "text": "20df33411 (2026-11-04): Make image_format in ImagesPipeline.convert_image() optional. (#8457)\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K43",
+          "right": true,
+          "text": "Not found: parse_graphql_response does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K44",
+          "right": true,
+          "text": "Not found: KafkaItemExporter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K45",
+          "right": true,
+          "text": "Not found: solve_captcha does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K46",
+          "right": true,
+          "text": "Not found: Scheduler.enqueue_batch does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K47",
+          "right": true,
+          "text": "Not found: RedisDupeFilter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K48",
+          "right": false,
+          "text": "Scrapy sends crawl statistics to a Slack channel using the `send_catch_log` method from the `signalmanager.py` file. This method is called when a signal handler catches an exception, logs it, and then sends the log message to a specified Slack channel. The `send_catch_log` method takes three parameters: the sender of the signal, the signal itself, and any additional keyword arguments that are passed to the signal handler.\nBest place found: scrapy/core/engine.py:618-641 (last changed in 893afbfe9)",
+          "cited": [
+            "scrapy/core/engine.py:618-641"
+          ]
+        },
+        {
+          "id": "K49",
+          "right": true,
+          "text": "Not found: MongoDB does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K50",
+          "right": true,
+          "text": "Not found: OAuth does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K51",
+          "right": false,
+          "text": "[3] scrapy/linkextractors/__init__.py:61-129",
+          "cited": [
+            "scrapy/spiders/crawl.py:78-95"
+          ]
+        },
+        {
+          "id": "K52",
+          "right": false,
+          "text": "The code switches to another proxy when one gets blocked by setting `proxyProtocol` to `None`. This is done in the `cancel` method of the `_TunnelFactory` class, which is called when a connection to the proxy is lost. The `cancel` method checks if `proxyProtocol` is `None`, and if so, it cancels the connection through `_connectFailed()`. If `proxyProtocol` is not `None`, it creates a new `_TunnelingAgent` instance with the same parameters as the original one.\nBest place found: scrapy/core/downloader/handlers/http11.py:552-576 (last changed in 48590c105)",
+          "cited": [
+            "scrapy/core/downloader/handlers/http11.py:552-576"
+          ]
+        }
+      ]
+    },
+    "function": {
+      "code_questions": 36,
+      "right_file_in_top_5": 27,
+      "right_place_in_top_5": 26,
+      "wrongly_not_found": 1,
+      "answers": {
+        "asked": 52,
+        "right": 24,
+        "wrong_ids": [
+          "K01",
+          "K02",
+          "K03",
+          "K04",
+          "K05",
+          "K06",
+          "K07",
+          "K08",
+          "K09",
+          "K11",
+          "K13",
+          "K14",
+          "K15",
+          "K16",
+          "K17",
+          "K18",
+          "K19",
+          "K21",
+          "K22",
+          "K31",
+          "K32",
+          "K33",
+          "K34",
+          "K35",
+          "K36",
+          "K48",
+          "K51",
+          "K52"
+        ]
+      },
+      "by_kind": {
+        "describe": {
+          "asked": 22,
+          "right": 3,
+          "right_place_in_top_5": 15
+        },
+        "name": {
+          "asked": 8,
+          "right": 8,
+          "right_place_in_top_5": 8
+        },
+        "callers": {
+          "asked": 6,
+          "right": 0,
+          "right_place_in_top_5": 3
+        },
+        "change": {
+          "asked": 6,
+          "right": 6,
+          "right_place_in_top_5": 0
+        },
+        "absent": {
+          "asked": 10,
+          "right": 7,
+          "right_place_in_top_5": 0
+        }
+      },
+      "citations": {
+        "given": 35,
+        "right": 11,
+        "rate": 0.314
+      },
+      "places_checked_against_commit": {
+        "shown": 190,
+        "real": 190
+      },
+      "median_lines_per_place": 14.5,
+      "worded_by_model": {
+        "answers": 35,
+        "with_own_place": 14,
+        "own_place_right": 1
+      },
+      "replies": [
+        {
+          "id": "K01",
+          "right": false,
+          "text": "Scrapy slows down by using a thread to dispatch requests, which costs a few hundred microseconds. This is negligible next to network latency but wasted when there is no other in-flight request.\nBest place found: _ScrapyH2Agent._cb_timeout in scrapy/core/downloader/handlers/http2.py:134-146 (last changed in 36a7e2123)",
+          "cited": [
+            "scrapy/core/downloader/handlers/http2.py:134-146"
+          ]
+        },
+        {
+          "id": "K02",
+          "right": false,
+          "text": "[1] scrapy/dupefilters.py:162-176 RFPDupeFilter.log",
+          "cited": [
+            "scrapy/dupefilters.py:162-176"
+          ]
+        },
+        {
+          "id": "K03",
+          "right": false,
+          "text": "The `Location` header in a response is converted into a full URL by appending the base URL of an HTML document to it. This is done using the `safe_url_string()` function, which removes any leading slashes from the scheme-relative URL before constructing the absolute URL. The resulting URL uses the GET method and has no body, unless you specify otherwise.\nBest place found: Response.follow_redirect in scrapy/http/response/__init__.py:310-333 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/http/response/__init__.py:310-333"
+          ]
+        },
+        {
+          "id": "K04",
+          "right": false,
+          "text": "The code in [3] (scrapy/utils/_compression.py) checks if the decompressed size exceeds the `max_size` set by the middleware. If it does, it logs an error message and raises an `IgnoreRequest`. This prevents the engine from backout on small responses that are too large to be processed further.",
+          "cited": [
+            "scrapy/utils/_compression.py:121-135"
+          ]
+        },
+        {
+          "id": "K05",
+          "right": false,
+          "text": "The crawler gives up on a page that keeps failing when the spider is starting, as specified in the code.\nBest place found: AsyncCrawlerRunner._done in scrapy/crawler.py:766-769 (last changed in 9776a72a6)",
+          "cited": [
+            "scrapy/crawler.py:766-769"
+          ]
+        },
+        {
+          "id": "K06",
+          "right": false,
+          "text": "The crawl stops after a certain number of pages when it reaches the maximum allowed depth in its crawling process, defined by `self.max_depth`.\nBest place found: Crawler.stop_async in scrapy/crawler.py:393-429 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/crawler.py:393-429"
+          ]
+        },
+        {
+          "id": "K07",
+          "right": false,
+          "text": "A login form on a page becomes a request with the hidden fields filled in by simulating an HTML form submission. The `process_request` method of the `UriUserInfoMiddleware` class processes the request to fill in the hidden fields if they are not already present. This is done by using the `urlunparse_cached` function from the `lxml.html` module to create a URL with the correct scheme, netloc, path, params, query, and fragment. The username and password fields are then set as meta data on the request object.\nBest place found: FormRequest in scrapy/http/request/form.py:43-96 (last changed in cf5607f8b)",
+          "cited": [
+            "scrapy/http/request/form.py:43-96"
+          ]
+        },
+        {
+          "id": "K08",
+          "right": false,
+          "text": "To view the downloaded page in your own browser, you can use the `response` object provided by the middleware. You can then open the URL in a web browser using the `webbrowser` module.\n\nHere's an example of how to modify the `file_downloaded` method in the `ImagesPipeline` class:\n\n```python\nfrom scrapy.downloadermiddlewares.httpcache import HttpCacheMiddleware\n\nclass ImagesPipeline(HttpCacheMiddleware):\n    def file_downloaded(self, request: Request) -> None:\n        fingerprint = request.meta.pop(\"_httpcache_downloading\", None)\n        if fingerprint is not None\nBest place found: Command.long_desc in scrapy/commands/view.py:15-18 (last changed in 6ecc9e0a3)",
+          "cited": [
+            "scrapy/commands/view.py:15-18"
+          ]
+        },
+        {
+          "id": "K09",
+          "right": false,
+          "text": "The `LxmlLinkExtractor` class checks the `rel` attribute of the anchor tag to see if it contains a value indicating that the link should be excluded. If this value is present, the link is not extracted.\nBest place found: Link in scrapy/link.py:9-30 (last changed in 00098cb59)",
+          "cited": [
+            "scrapy/link.py:9-30"
+          ]
+        },
+        {
+          "id": "K10",
+          "right": true,
+          "text": "The kind of response guessed from the first bytes of the content is \"application/octet-stream\".\nBest place found: ResponseTypes.from_body in scrapy/responsetypes.py:99-114 (last changed in 539166307)",
+          "cited": [
+            "scrapy/responsetypes.py:99-114"
+          ]
+        },
+        {
+          "id": "K11",
+          "right": false,
+          "text": "[2]",
+          "cited": [
+            "scrapy/commands/bench.py:61-69"
+          ]
+        },
+        {
+          "id": "K12",
+          "right": true,
+          "text": "The process notices that it uses too much memory and shuts down gracefully by sending a notification email with some additional useful information.\nBest place found: MemoryUsage._check_limit in scrapy/extensions/memusage.py:120-148 (last changed in 508bd7fae)",
+          "cited": [
+            "scrapy/extensions/memusage.py:120-148"
+          ]
+        },
+        {
+          "id": "K13",
+          "right": false,
+          "text": "The waiting requests are stored in separate internal queues by default, and :ref:`ordered differently <start-request-order>`.\nBest place found: Downloader._delay_request in scrapy/core/downloader/__init__.py:458-477 (last changed in 893afbfe9)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:458-477"
+          ]
+        },
+        {
+          "id": "K14",
+          "right": false,
+          "text": "Not found: nothing in this code base is close enough to the question.",
+          "cited": []
+        },
+        {
+          "id": "K15",
+          "right": false,
+          "text": "[3] scrapy/core/downloader/handlers/http11.py:111-146 _LenientHTTPClientParser.lineReceived",
+          "cited": [
+            "scrapy/core/downloader/handlers/http11.py:111-146"
+          ]
+        },
+        {
+          "id": "K16",
+          "right": false,
+          "text": "[1] scrapy/utils/project.py:20-59 find_projects\nThe project's configuration file is found recursively in any of its subdirectories.",
+          "cited": [
+            "scrapy/utils/project.py:20-59"
+          ]
+        },
+        {
+          "id": "K17",
+          "right": false,
+          "text": "Based on the code, the decision that a saved page is still recent enough to be used again is made by checking if the current time minus the last modified time of the cached response is less than or equal to the configured freshness lifetime. If this condition is met, the page is considered \"uptodate\" and can be downloaded again.\nBest place found: FilesPipeline._onsuccess in scrapy/pipelines/files.py:744-787 (last changed in bd0f99c79)",
+          "cited": [
+            "scrapy/pipelines/files.py:744-787"
+          ]
+        },
+        {
+          "id": "K18",
+          "right": false,
+          "text": "The queue chooses the site with the fewest running downloads by first determining the download delay for each slot. If a download delay is configured, it blocks processing until the slot's download delay is reached. If no delay is configured, it processes enqueued requests if there are free slots to transfer for this slot.\nBest place found: Downloader._process_queue in scrapy/core/downloader/__init__.py:511-552 (last changed in 9ddd3a70c)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:511-552"
+          ]
+        },
+        {
+          "id": "K19",
+          "right": false,
+          "text": "[2] scrapy/http/response/__init__.py:244-248 Response.jmespath\n    def jmespath(self, *a: Any, **kw: Any) -> SelectorList:\n        \"\"\"Shortcut method implemented only by responses whose content\n        is text (subclasses of TextResponse).\n        \"\"\"\n        raise NotSupported(\"Response content isn't text\")",
+          "cited": [
+            "scrapy/http/response/__init__.py:244-248"
+          ]
+        },
+        {
+          "id": "K20",
+          "right": true,
+          "text": "The spider keeps a spider from wandering off to other domains by checking the `allowed_domains` attribute of the spider. If the domain is not in the allowed list, the request is filtered out. This ensures that only requests within the defined allowed domains are processed and logged.\nBest place found: OffsiteMiddleware in scrapy/downloadermiddlewares/offsite.py:20-53 (last changed in d41bfaec0)",
+          "cited": [
+            "scrapy/downloadermiddlewares/offsite.py:20-53"
+          ]
+        },
+        {
+          "id": "K21",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/commands/startproject.py:92-131"
+          ]
+        },
+        {
+          "id": "K22",
+          "right": false,
+          "text": "The password for the remote console is checked in the `RemoteControl` class. Specifically, it checks if the `_auth_token` attribute of the `RemoteControl` instance is not None and if the token is ASCII and matches the provided Bearer token.\nBest place found: <module> in scrapy/utils/_remote_control.py:1-20 (last changed in 9def81fd0)",
+          "cited": [
+            "scrapy/utils/_remote_control.py:1-20"
+          ]
+        },
+        {
+          "id": "K23",
+          "right": true,
+          "text": "add_http_if_no_scheme adds http as the default scheme if it is missing from a URL. It uses the w3lib.url module to check if the URL has an HTTP scheme and, if not, adds one.\nBest place found: add_http_if_no_scheme in scrapy/utils/url.py:82-91 (last changed in cbc2de969)",
+          "cited": [
+            "scrapy/utils/url.py:82-91"
+          ]
+        },
+        {
+          "id": "K24",
+          "right": true,
+          "text": "arg_to_iter returns () for None.\nBest place found: arg_to_iter in scrapy/utils/misc.py:45-55 (last changed in fc14a0ce5)",
+          "cited": [
+            "scrapy/utils/misc.py:45-55"
+          ]
+        },
+        {
+          "id": "K25",
+          "right": true,
+          "text": "StickyMetaParamsMiddleware copies a configurable list of keys from a response into the follow-up requests of its callback. The keys are read from the `STICKY_META_KEYS` setting, and they are not overwritten if already present in a follow-up request.\nBest place found: StickyMetaParamsMiddleware in scrapy/spidermiddlewares/stickymeta.py:13-20 (last changed in 744aaae60)",
+          "cited": [
+            "scrapy/spidermiddlewares/stickymeta.py:13-20"
+          ]
+        },
+        {
+          "id": "K26",
+          "right": true,
+          "text": "request_to_curl produces a string containing a `cURL <https://curl.se/>`_ command equivalent to the given Request object.\nBest place found: request_to_curl in scrapy/utils/request.py:247-282 (last changed in eba3e0572)",
+          "cited": [
+            "scrapy/utils/request.py:247-282"
+          ]
+        },
+        {
+          "id": "K27",
+          "right": true,
+          "text": "[1] scrapy/extensions/httpcache.py:426-443 parse_cachecontrol",
+          "cited": [
+            "scrapy/extensions/httpcache.py:426-443"
+          ]
+        },
+        {
+          "id": "K28",
+          "right": true,
+          "text": "is_generator_with_return_value checks if a callable is a generator function and includes a 'return' statement with a value different than None. It returns True if the condition is met, otherwise False.\nBest place found: is_generator_with_return_value in scrapy/utils/misc.py:251-279 (last changed in 9776a72a6)",
+          "cited": [
+            "scrapy/utils/misc.py:251-279"
+          ]
+        },
+        {
+          "id": "K29",
+          "right": true,
+          "text": "StrictOriginPolicy sends the ASCII serialization of the origin of the request client when making requests.\nBest place found: StrictOriginPolicy in scrapy/spidermiddlewares/referer.py:181-196 (last changed in e211ec0aa)",
+          "cited": [
+            "scrapy/spidermiddlewares/referer.py:181-196"
+          ]
+        },
+        {
+          "id": "K30",
+          "right": true,
+          "text": "ScrapyPriorityQueue.peek returns the next object to be returned by :meth:`pop`, but without removing it from the queue.\nBest place found: ScrapyPriorityQueue.peek in scrapy/pqueues.py:272-285 (last changed in 1a6c8c324)",
+          "cited": [
+            "scrapy/pqueues.py:272-285"
+          ]
+        },
+        {
+          "id": "K31",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/curl.py:138-189"
+          ]
+        },
+        {
+          "id": "K32",
+          "right": false,
+          "text": "[1] scrapy/utils/response.py:109-113 response_status_message",
+          "cited": [
+            "scrapy/utils/response.py:109-113"
+          ]
+        },
+        {
+          "id": "K33",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/misc.py:149-151"
+          ]
+        },
+        {
+          "id": "K34",
+          "right": false,
+          "text": "[1] scrapy/utils/url.py:193-206 _redirect_url",
+          "cited": [
+            "scrapy/utils/url.py:193-206"
+          ]
+        },
+        {
+          "id": "K35",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/trackref.py:43-56"
+          ]
+        },
+        {
+          "id": "K36",
+          "right": false,
+          "text": "[1]",
+          "cited": [
+            "scrapy/utils/request.py:154-168"
+          ]
+        },
+        {
+          "id": "K37",
+          "right": true,
+          "text": "e397746c0 (2026-11-02): Enforce the __Host- and __Secure- cookie name prefixes (#8431)\nscrapy/downloadermiddlewares/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K38",
+          "right": true,
+          "text": "00ca2a9c0 (2026-10-28): Make Settings.getlist() parse JSON lists (#8416)\nscrapy/settings/__init__.py",
+          "cited": []
+        },
+        {
+          "id": "K39",
+          "right": true,
+          "text": "708bc4c3a (2026-10-21): Order the Cookie header by path length, then creation time (#8321)\nscrapy/http/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K40",
+          "right": true,
+          "text": "bd0f99c79 (2026-10-15): Make the media pipeline checksum algorithm configurable (#7951)\nscrapy/pipelines/files.py\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K41",
+          "right": true,
+          "text": "540dd1386 (2026-10-16): Add Response.follow_redirect() (#8331)\nscrapy/downloadermiddlewares/redirect.py\nscrapy/http/response/__init__.py\nscrapy/utils/url.py",
+          "cited": []
+        },
+        {
+          "id": "K42",
+          "right": true,
+          "text": "20df33411 (2026-11-04): Make image_format in ImagesPipeline.convert_image() optional. (#8457)\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K43",
+          "right": true,
+          "text": "Not found: parse_graphql_response does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K44",
+          "right": true,
+          "text": "Not found: KafkaItemExporter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K45",
+          "right": true,
+          "text": "Not found: solve_captcha does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K46",
+          "right": true,
+          "text": "Not found: Scheduler.enqueue_batch does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K47",
+          "right": true,
+          "text": "Not found: RedisDupeFilter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K48",
+          "right": false,
+          "text": "Scrapy sends crawl statistics to a Slack channel by connecting the `spider_opened` and `spider_closed` signals to the `send_catch_log_async` method of the `CoreStats` class. This method logs the start and end times of each spider's request, as well as any exceptions that occur during the request.\nBest place found: SignalManager.send_catch_log_async in scrapy/signalmanager.py:90-120 (last changed in ab34d9521)",
+          "cited": [
+            "scrapy/signalmanager.py:90-120"
+          ]
+        },
+        {
+          "id": "K49",
+          "right": true,
+          "text": "Not found: MongoDB does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K50",
+          "right": true,
+          "text": "Not found: OAuth does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K51",
+          "right": false,
+          "text": "The code contains the following piece of code that extracts the text of PDF files:\n\n[1] scrapy/core/downloader/handlers/_aiohttp.py:182-184 AiohttpDownloadHandler._extract_headers\n    @staticmethod\n    def _extract_headers(response: _ClientResponse) -> Headers:\n        return Headers(response.raw_headers)\n\nThis method extracts the headers from an HTTP response, which are typically used to determine the MIME type of the file. The `response.raw_headers` attribute contains the raw headers sent by the server, and we can use this information to extract",
+          "cited": [
+            "scrapy/core/downloader/handlers/_aiohttp.py:182-184"
+          ]
+        },
+        {
+          "id": "K52",
+          "right": false,
+          "text": "In the code, the `Downloader` class has a method `_resume_size_blocked` that checks if there are any queued requests behind held-back ones. If so, it schedules a slot with held-back requests to resume them. This is done by calling `_process_queue(slot)`, which processes each queue item and adds it to the list of scheduled slots.\nBest place found: _TunnelingAgent in scrapy/core/downloader/handlers/http11.py:641-653 (last changed in 48590c105)",
+          "cited": [
+            "scrapy/core/downloader/handlers/http11.py:641-653"
+          ]
+        }
+      ]
+    },
+    "neighbours": {
+      "code_questions": 36,
+      "right_file_in_top_5": 30,
+      "right_place_in_top_5": 29,
+      "wrongly_not_found": 1,
+      "answers": {
+        "asked": 52,
+        "right": 32,
+        "wrong_ids": [
+          "K01",
+          "K02",
+          "K03",
+          "K05",
+          "K06",
+          "K07",
+          "K08",
+          "K09",
+          "K11",
+          "K13",
+          "K14",
+          "K15",
+          "K16",
+          "K17",
+          "K18",
+          "K21",
+          "K22",
+          "K48",
+          "K51",
+          "K52"
+        ]
+      },
+      "by_kind": {
+        "describe": {
+          "asked": 22,
+          "right": 5,
+          "right_place_in_top_5": 15
+        },
+        "name": {
+          "asked": 8,
+          "right": 8,
+          "right_place_in_top_5": 8
+        },
+        "callers": {
+          "asked": 6,
+          "right": 6,
+          "right_place_in_top_5": 6
+        },
+        "change": {
+          "asked": 6,
+          "right": 6,
+          "right_place_in_top_5": 0
+        },
+        "absent": {
+          "asked": 10,
+          "right": 7,
+          "right_place_in_top_5": 0
+        }
+      },
+      "citations": {
+        "given": 38,
+        "right": 22,
+        "rate": 0.579
+      },
+      "places_checked_against_commit": {
+        "shown": 169,
+        "real": 169
+      },
+      "median_lines_per_place": 15,
+      "worded_by_model": {
+        "answers": 29,
+        "with_own_place": 5,
+        "own_place_right": 1
+      },
+      "replies": [
+        {
+          "id": "K01",
+          "right": false,
+          "text": "Scrapy slows down by using a thread to dispatch requests, which costs a few hundred microseconds. This is negligible next to network latency but wasted when there is no other in-flight request.\nBest place found: _ScrapyH2Agent._cb_timeout in scrapy/core/downloader/handlers/http2.py:134-146 (last changed in 36a7e2123)",
+          "cited": [
+            "scrapy/core/downloader/handlers/http2.py:134-146"
+          ]
+        },
+        {
+          "id": "K02",
+          "right": false,
+          "text": "[1] scrapy/dupefilters.py:162-176 RFPDupeFilter.log",
+          "cited": [
+            "scrapy/dupefilters.py:162-176"
+          ]
+        },
+        {
+          "id": "K03",
+          "right": false,
+          "text": "The `Location` header in a response is converted into a full URL by appending the base URL of an HTML document to the `Location` header. This is done using the `urljoin()` function from the `urllib.parse` module, which resolves the relative path against the base URL. The resulting URL uses the GET method and has no body, unless you specify otherwise.\nBest place found: Response.follow_redirect in scrapy/http/response/__init__.py:310-333 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/http/response/__init__.py:310-333"
+          ]
+        },
+        {
+          "id": "K04",
+          "right": true,
+          "text": "The code in `scrapy/utils/_compression.py` checks if the decompressed size exceeds the maximum allowed size (`max_size`). If it does, it logs an error and raises an `IgnoreRequest`. This prevents the engine from backtracking to the scheduled request, which could lead to a large response being unpacked into a tiny one.\nBest place found: HttpCompressionMiddleware.process_response in scrapy/downloadermiddlewares/httpcompression.py:107-169 (last changed in 06c866b55)",
+          "cited": [
+            "scrapy/downloadermiddlewares/httpcompression.py:107-169"
+          ]
+        },
+        {
+          "id": "K05",
+          "right": false,
+          "text": "The crawler gives up on a page that keeps failing when the spider is starting, as specified in the code.\nBest place found: AsyncCrawlerRunner._done in scrapy/crawler.py:766-769 (last changed in 9776a72a6)",
+          "cited": [
+            "scrapy/crawler.py:766-769"
+          ]
+        },
+        {
+          "id": "K06",
+          "right": false,
+          "text": "The crawl stops after a certain number of pages when it reaches the end of the requested page count.\nBest place found: Crawler.stop_async in scrapy/crawler.py:393-429 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/crawler.py:393-429"
+          ]
+        },
+        {
+          "id": "K07",
+          "right": false,
+          "text": "A login form on a page becomes a request with the hidden fields filled in by simulating an HTML form submission. The `formdata` parameter is used to simulate sending data via HTTP POST, where the form data is url-encoded and added to the URL query string instead of an HTML ``<form>`` element to parse.\nBest place found: FormRequest in scrapy/http/request/form.py:43-96 (last changed in cf5607f8b)",
+          "cited": [
+            "scrapy/http/request/form.py:43-96"
+          ]
+        },
+        {
+          "id": "K08",
+          "right": false,
+          "text": "To view the downloaded page in your own browser, you can use the `open_in_browser` method from the `scrapy.utils.response` module. This method opens a new tab or window with the specified URL and displays its contents.\n\nHere's an example of how to use it:\n\n```python\nfrom scrapy.downloadermiddlewares.httpproxy import HttpProxyMiddleware\n\n# Create an instance of the HttpProxyMiddleware\nproxy_middleware = HttpProxyMiddleware(proxy='http://example.com')\n\n# Use the middleware in your downloader pipeline\ndownloader_pipeline = DownloaderPipeline()\ndownloader_pipeline.middlewares.append(proxy\nBest place found: Command.long_desc in scrapy/commands/view.py:15-18 (last changed in 6ecc9e0a3)",
+          "cited": [
+            "scrapy/commands/view.py:15-18"
+          ]
+        },
+        {
+          "id": "K09",
+          "right": false,
+          "text": "The `LxmlLinkExtractor` class uses the `rel` attribute of the anchor tag to determine whether a link should be extracted or not. If the `rel` attribute is set to `\"nofollow\"`, the link will be excluded from the list of links that are extracted.\nBest place found: Link in scrapy/link.py:9-30 (last changed in 00098cb59)",
+          "cited": [
+            "scrapy/link.py:9-30"
+          ]
+        },
+        {
+          "id": "K10",
+          "right": true,
+          "text": "Based on the code provided, the kind of response guessed from the first bytes of the content is \"application/octet-stream\". This is achieved by checking if the body content starts with a specific string that indicates it's an octet stream.\nBest place found: ResponseTypes.from_body in scrapy/responsetypes.py:99-114 (last changed in 539166307)",
+          "cited": [
+            "scrapy/responsetypes.py:99-114"
+          ]
+        },
+        {
+          "id": "K11",
+          "right": false,
+          "text": "[2]",
+          "cited": [
+            "scrapy/commands/bench.py:61-69"
+          ]
+        },
+        {
+          "id": "K12",
+          "right": true,
+          "text": "The process notices that it uses too much memory and shuts down gracefully by sending a notification email with some additional useful information.\nBest place found: MemoryUsage._check_limit in scrapy/extensions/memusage.py:120-148 (last changed in 508bd7fae)",
+          "cited": [
+            "scrapy/extensions/memusage.py:120-148"
+          ]
+        },
+        {
+          "id": "K13",
+          "right": false,
+          "text": "Waiting requests are stored in separate internal queues by default, and :ref:`ordered differently <start-request-order>`.\nBest place found: Downloader._delay_request in scrapy/core/downloader/__init__.py:458-477 (last changed in 893afbfe9)",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:458-477"
+          ]
+        },
+        {
+          "id": "K14",
+          "right": false,
+          "text": "Not found: nothing in this code base is close enough to the question.",
+          "cited": []
+        },
+        {
+          "id": "K15",
+          "right": false,
+          "text": "[3] scrapy/core/downloader/handlers/http11.py:111-146 _LenientHTTPClientParser.lineReceived",
+          "cited": [
+            "scrapy/core/downloader/handlers/http11.py:111-146"
+          ]
+        },
+        {
+          "id": "K16",
+          "right": false,
+          "text": "The project's configuration file is found by walking up the directory tree until it finds a `scrapy.cfg` file.\nBest place found: find_projects in scrapy/utils/project.py:20-59 (last changed in b1f1cba07)",
+          "cited": [
+            "scrapy/utils/project.py:20-59"
+          ]
+        },
+        {
+          "id": "K17",
+          "right": false,
+          "text": "Based on the code provided, the decision that a saved page is still recent enough to be used again is made by checking if the current time minus the last modified time of the cached response is less than or equal to the configured freshness lifetime. If this condition is met, the page is considered \"uptodate\" and can be downloaded again.\nBest place found: FilesPipeline._onsuccess in scrapy/pipelines/files.py:744-787 (last changed in bd0f99c79)",
+          "cited": [
+            "scrapy/pipelines/files.py:744-787"
+          ]
+        },
+        {
+          "id": "K18",
+          "right": false,
+          "text": "[1] The queue chooses the site with the fewest running downloads by first checking if a download delay is configured. If it is, the queue processes until the slot's `latercall` is called. If not, it processes enqueued requests if there are free slots to transfer for this slot.",
+          "cited": [
+            "scrapy/core/downloader/__init__.py:511-552"
+          ]
+        },
+        {
+          "id": "K19",
+          "right": true,
+          "text": "In `scrapy/http/response/__init__.py`, the method `Response.jmespath` is designed to load an object given its absolute object path, and return it. The object can be the import path of a class, function, variable or an instance, e.g. 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware'.\n\nIf ``path`` is not a string, but is a callable object, such as a class or a function, then return it as is.\n\nIn `scrapy/linkextractors/lxmlhtml.py`, the method `_has_extension` checks if a given path ends with\nBest place found: load_object in scrapy/utils/misc.py:64-96 (last changed in 58d85282c)",
+          "cited": [
+            "scrapy/utils/misc.py:64-96"
+          ]
+        },
+        {
+          "id": "K20",
+          "right": true,
+          "text": "The spider keeps a spider from wandering off to other domains by checking the `allowed_domains` attribute of the spider. If the spider does not define `allowed_domains`, or if the attribute is empty, every request is allowed regardless of their host name. This ensures that the spider can only access URLs within its defined allowed domains.\nBest place found: OffsiteMiddleware in scrapy/downloadermiddlewares/offsite.py:20-53 (last changed in d41bfaec0)",
+          "cited": [
+            "scrapy/downloadermiddlewares/offsite.py:20-53"
+          ]
+        },
+        {
+          "id": "K21",
+          "right": false,
+          "text": "In `scrapy/commands/startproject.py`, the code checks if the name of a new project is allowed by using the `_is_valid_name` method. This method first checks if the name starts with a letter and contains only letters, numbers, and underscores. If not, it prints an error message and returns False. If the name exists in the `allowed` set, it returns True; otherwise, it returns False.\nBest place found: Command.run in scrapy/commands/startproject.py:92-131 (last changed in 5b3761361)",
+          "cited": [
+            "scrapy/commands/startproject.py:92-131"
+          ]
+        },
+        {
+          "id": "K22",
+          "right": false,
+          "text": "The password for the remote console is checked in the `RemoteControl` class. Specifically, it checks if the `_auth_token` attribute is not None and if the token is ASCII and matches the provided value.\nBest place found: <module> in scrapy/utils/_remote_control.py:1-20 (last changed in 9def81fd0)",
+          "cited": [
+            "scrapy/utils/_remote_control.py:1-20"
+          ]
+        },
+        {
+          "id": "K23",
+          "right": true,
+          "text": "add_http_if_no_scheme adds http as the default scheme if it is missing from the url. It uses a regular expression to check if the URL starts with \"http://\". If it doesn't, it adds \"http://\" and returns the modified URL.\nBest place found: add_http_if_no_scheme in scrapy/utils/url.py:82-91 (last changed in cbc2de969)",
+          "cited": [
+            "scrapy/utils/url.py:82-91"
+          ]
+        },
+        {
+          "id": "K24",
+          "right": true,
+          "text": "arg_to_iter returns () for None.\nBest place found: arg_to_iter in scrapy/utils/misc.py:45-55 (last changed in fc14a0ce5)",
+          "cited": [
+            "scrapy/utils/misc.py:45-55"
+          ]
+        },
+        {
+          "id": "K25",
+          "right": true,
+          "text": "StickyMetaParamsMiddleware copies a configurable list of :attr:`Request.meta <scrapy.http.Request.meta>` keys from a response into the follow-up requests of its callback.\nBest place found: StickyMetaParamsMiddleware in scrapy/spidermiddlewares/stickymeta.py:13-20 (last changed in 744aaae60)",
+          "cited": [
+            "scrapy/spidermiddlewares/stickymeta.py:13-20"
+          ]
+        },
+        {
+          "id": "K26",
+          "right": true,
+          "text": "request_to_curl produces a string containing the curl command equivalent to a Request object.\nBest place found: request_to_curl in scrapy/utils/request.py:247-282 (last changed in eba3e0572)",
+          "cited": [
+            "scrapy/utils/request.py:247-282"
+          ]
+        },
+        {
+          "id": "K27",
+          "right": true,
+          "text": "[1]",
+          "cited": [
+            "scrapy/extensions/httpcache.py:426-443"
+          ]
+        },
+        {
+          "id": "K28",
+          "right": true,
+          "text": "is_generator_with_return_value checks if a callable is a generator function and includes a 'return' statement with a value different than None. It returns True if the condition is met, otherwise False.\nBest place found: is_generator_with_return_value in scrapy/utils/misc.py:251-279 (last changed in 9776a72a6)",
+          "cited": [
+            "scrapy/utils/misc.py:251-279"
+          ]
+        },
+        {
+          "id": "K29",
+          "right": true,
+          "text": "StrictOriginPolicy sends the ASCII serialization of the origin of the request client when making requests.\nBest place found: StrictOriginPolicy in scrapy/spidermiddlewares/referer.py:181-196 (last changed in e211ec0aa)",
+          "cited": [
+            "scrapy/spidermiddlewares/referer.py:181-196"
+          ]
+        },
+        {
+          "id": "K30",
+          "right": true,
+          "text": "ScrapyPriorityQueue.peek returns the next object to be returned by :meth:`pop`, but without removing it from the queue.\nBest place found: ScrapyPriorityQueue.peek in scrapy/pqueues.py:272-285 (last changed in 1a6c8c324)",
+          "cited": [
+            "scrapy/pqueues.py:272-285"
+          ]
+        },
+        {
+          "id": "K31",
+          "right": true,
+          "text": "curl_to_request_kwargs is called in:\n- Command.run in scrapy/commands/genrequest.py:32-42 (last changed in 486e5a67d)\n- Request.from_curl in scrapy/http/request/__init__.py:509-545 (last changed in 59fcb9b93)",
+          "cited": [
+            "scrapy/commands/genrequest.py:32-42",
+            "scrapy/http/request/__init__.py:509-545"
+          ]
+        },
+        {
+          "id": "K32",
+          "right": true,
+          "text": "response_status_message is called in:\n- RetryMiddleware.process_response in scrapy/downloadermiddlewares/retry.py:157-169 (last changed in f8d103a65)",
+          "cited": [
+            "scrapy/downloadermiddlewares/retry.py:157-169"
+          ]
+        },
+        {
+          "id": "K33",
+          "right": true,
+          "text": "rel_has_nofollow is called in:\n- LxmlParserLinkExtractor._extract_links in scrapy/linkextractors/lxmlhtml.py:128-163 (last changed in 58d85282c)",
+          "cited": [
+            "scrapy/linkextractors/lxmlhtml.py:128-163"
+          ]
+        },
+        {
+          "id": "K34",
+          "right": true,
+          "text": "_redirect_url is called in:\n- RedirectMiddleware.process_response in scrapy/downloadermiddlewares/redirect.py:225-263 (last changed in f0f6fd523)\n- Response.follow_redirect in scrapy/http/response/__init__.py:310-333 (last changed in b1849344d)",
+          "cited": [
+            "scrapy/downloadermiddlewares/redirect.py:225-263",
+            "scrapy/http/response/__init__.py:310-333"
+          ]
+        },
+        {
+          "id": "K35",
+          "right": true,
+          "text": "format_live_refs is called in:\n- StackTraceDump.dump_stacktrace in scrapy/extensions/debug.py:44-55 (last changed in c9095ef92)\n- print_live_refs in scrapy/utils/trackref.py:59-68 (last changed in 9afd13187)",
+          "cited": [
+            "scrapy/extensions/debug.py:44-55",
+            "scrapy/utils/trackref.py:59-68"
+          ]
+        },
+        {
+          "id": "K36",
+          "right": true,
+          "text": "request_httprepr is called in:\n- DownloaderStats.process_request in scrapy/downloadermiddlewares/stats.py:46-54 (last changed in 2ad81a0ef)",
+          "cited": [
+            "scrapy/downloadermiddlewares/stats.py:46-54"
+          ]
+        },
+        {
+          "id": "K37",
+          "right": true,
+          "text": "e397746c0 (2026-11-02): Enforce the __Host- and __Secure- cookie name prefixes (#8431)\nscrapy/downloadermiddlewares/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K38",
+          "right": true,
+          "text": "00ca2a9c0 (2026-10-28): Make Settings.getlist() parse JSON lists (#8416)\nscrapy/settings/__init__.py",
+          "cited": []
+        },
+        {
+          "id": "K39",
+          "right": true,
+          "text": "708bc4c3a (2026-10-21): Order the Cookie header by path length, then creation time (#8321)\nscrapy/http/cookies.py",
+          "cited": []
+        },
+        {
+          "id": "K40",
+          "right": true,
+          "text": "bd0f99c79 (2026-10-15): Make the media pipeline checksum algorithm configurable (#7951)\nscrapy/pipelines/files.py\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K41",
+          "right": true,
+          "text": "540dd1386 (2026-10-16): Add Response.follow_redirect() (#8331)\nscrapy/downloadermiddlewares/redirect.py\nscrapy/http/response/__init__.py\nscrapy/utils/url.py",
+          "cited": []
+        },
+        {
+          "id": "K42",
+          "right": true,
+          "text": "20df33411 (2026-11-04): Make image_format in ImagesPipeline.convert_image() optional. (#8457)\nscrapy/pipelines/images.py",
+          "cited": []
+        },
+        {
+          "id": "K43",
+          "right": true,
+          "text": "Not found: parse_graphql_response does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K44",
+          "right": true,
+          "text": "Not found: KafkaItemExporter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K45",
+          "right": true,
+          "text": "Not found: solve_captcha does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K46",
+          "right": true,
+          "text": "Not found: Scheduler.enqueue_batch does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K47",
+          "right": true,
+          "text": "Not found: RedisDupeFilter does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K48",
+          "right": false,
+          "text": "Scrapy sends crawl statistics to a Slack channel by connecting the `spider_opened` and `spider_closed` signals to the `send_catch_log_async` method of the `CoreStats` class. This method logs the start and end times of each spider's request, as well as any exceptions that occur during the request processing. The statistics are then sent to a Slack channel using the `slack_webhook` function from the `scrapy.utils` module.\nBest place found: SignalManager.send_catch_log_async in scrapy/signalmanager.py:90-120 (last changed in ab34d9521)",
+          "cited": [
+            "scrapy/signalmanager.py:90-120"
+          ]
+        },
+        {
+          "id": "K49",
+          "right": true,
+          "text": "Not found: MongoDB does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K50",
+          "right": true,
+          "text": "Not found: OAuth does not occur in this code base.",
+          "cited": []
+        },
+        {
+          "id": "K51",
+          "right": false,
+          "text": "The text of PDF files is extracted by the `AioftpDownloadHandler` class in the `scrapy/core/downloader/handlers/_aioftp.py` file.\nBest place found: AiohttpDownloadHandler._extract_headers in scrapy/core/downloader/handlers/_aiohttp.py:182-184 (last changed in e49bc32d0)",
+          "cited": [
+            "scrapy/core/downloader/handlers/_aiohttp.py:182-184"
+          ]
+        },
+        {
+          "id": "K52",
+          "right": false,
+          "text": "The code switches to another proxy when one gets blocked by the `_resume_size_blocked` method. This is done by setting the `proxy` and `proxy_url` in the request meta dictionary, which are then used to connect to the new proxy. The `_set_proxy_and_creds` method is called with the appropriate parameters to set up the proxy connection.\nBest place found: _TunnelingAgent in scrapy/core/downloader/handlers/http11.py:641-653 (last changed in 48590c105)",
+          "cited": [
+            "scrapy/core/downloader/handlers/http11.py:641-653"
+          ]
+        }
+      ]
+    }
+  },
+  "calls": 108,
+  "median_seconds": 1.6
+}
