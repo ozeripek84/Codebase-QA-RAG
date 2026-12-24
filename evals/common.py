@@ -1,4 +1,4 @@
-"""Loads questions and labels. Where a labelled function really is gets looked up in the pinned commit, not the index."""
+"""Loads questions and labels. Where a labelled function is gets looked up in the pinned commit, not the index."""
 
 import ast
 import json

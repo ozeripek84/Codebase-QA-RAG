@@ -25,9 +25,9 @@ CREATE TABLE IF NOT EXISTS pieces (id INTEGER PRIMARY KEY, path, symbol, start, 
 CREATE INDEX IF NOT EXISTS pieces_path ON pieces (path);
 CREATE TABLE IF NOT EXISTS calls (name, piece INTEGER);
 CREATE INDEX IF NOT EXISTS calls_name ON calls (name);
-CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5 (words, tokenize = 'porter unicode61');
+CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5 (body, tokenize = 'porter unicode61');
 CREATE TABLE IF NOT EXISTS commits (id INTEGER PRIMARY KEY, sha, date, subject, files);
-CREATE VIRTUAL TABLE IF NOT EXISTS commit_words USING fts5 (words, tokenize = 'porter unicode61');
+CREATE VIRTUAL TABLE IF NOT EXISTS commit_words USING fts5 (body, tokenize = 'porter unicode61');
 CREATE TABLE IF NOT EXISTS facts (name PRIMARY KEY, value);
 """
 
@@ -107,7 +107,7 @@ class Index:
                     row,
                 ).lastrowid
                 words = split_names(f"{c.path} {c.symbol} {c.text}")
-                self.db.execute("INSERT INTO words (rowid, words) VALUES (?, ?)", (piece, words))
+                self.db.execute("INSERT INTO words (rowid, body) VALUES (?, ?)", (piece, words))
                 self.db.executemany("INSERT INTO calls VALUES (?, ?)", [(name, piece) for name in c.calls])
             self._store_history(repo, commit)
             self.db.execute("INSERT OR REPLACE INTO facts VALUES ('commit', ?)", (commit,))
@@ -132,7 +132,7 @@ class Index:
             self.db.execute(
                 "INSERT INTO commits VALUES (?, ?, ?, ?, ?)", (i, c["commit"], c["date"], c["subject"], files)
             )
-            self.db.execute("INSERT INTO commit_words (rowid, words) VALUES (?, ?)", (i, split_names(c["subject"])))
+            self.db.execute("INSERT INTO commit_words (rowid, body) VALUES (?, ?)", (i, split_names(c["subject"])))
 
     # ------------------------------------------------------------------ search
     def _hits(self, ids: list[int]) -> list[Hit]:
