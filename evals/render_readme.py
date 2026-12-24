@@ -1,6 +1,6 @@
 """README.md = README.template.md + numbers from evals/results/*.json. No number is typed by hand.
 
-{{attacks.all.attacks.succeeded}} is replaced by the value at that path; `|pct` prints a share as 7%.
+{{search.arms.fixed.answers.right}} is replaced by the value at that path; `|pct` prints a share as 7%.
 `--check` fails when README.md does not match the result files.
 """
 
@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-from common import EVALS, RESULTS
+from common import CONFIG, EVALS, RESULTS
 
 TEMPLATE, README = EVALS / "README.template.md", EVALS.parent / "README.md"
 
@@ -19,6 +19,8 @@ def render(template: str, results: dict) -> str:
         found = results
         for key in path.split("."):
             found = found[key]
+        if style == "quote":  # keep a multi-line answer inside a Markdown quote
+            return str(found).replace("\n", "  \n> ")
         return f"{found:.0%}" if style == "pct" else str(found)
 
     return re.sub(r"\{\{(.+?)\}\}", value, template)
@@ -26,6 +28,7 @@ def render(template: str, results: dict) -> str:
 
 def main() -> None:
     results = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("*.json")}
+    results["repository"] = CONFIG
     text = render(TEMPLATE.read_text(encoding="utf-8"), results)
     if "--check" in sys.argv:
         if README.read_text(encoding="utf-8") != text:

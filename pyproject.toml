@@ -6,6 +6,9 @@ requires-python = ">=3.12"
 license = "MIT"
 dependencies = ["fastembed>=0.10", "numpy>=2"]
 
+[project.urls]
+Repository = "https://github.com/ozeripek84/Codebase-QA-RAG"
+
 [project.scripts]
 codebase-qa = "codebase_qa.cli:main"
 
