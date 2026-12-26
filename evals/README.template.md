@@ -25,6 +25,8 @@ flowchart LR
 
 ## Results
 
+**The model is small, on purpose.** The 33 of 52 are the work of the search and the list of callers; no language model is needed for them. `qwen2.5-coder:0.5b`, a very small model that runs on a laptop, added nothing to the right places. A larger model was not measured. I expect better sentences from one, but not better places where the search itself fails, as in questions that describe the code in other words.
+
 {{search.arms.fixed.answers.asked}} questions, each labelled with the right file and function before any code was
 written. In this table no language model is involved: the answer is the first place found, so every number can be
 repeated.
